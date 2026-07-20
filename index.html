@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به سیستم مدیریت مالی</title>
+    <link rel="icon" type="image/png" href="./photos/icon.png">
+    <style>
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --primary-color: #5e72e4;
+            --secondary-color: #f7fafc;
+            --success-color: #2dce89;
+            --danger-color: #f5365c;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #5e72e4;
+            --secondary-color: #1a1a2e;
+            --success-color: #2dce89;
+            --danger-color: #f5365c;
+            --bg-color: #050a24;
+            --card-bg: #1a1a2e;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .neumorphic {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 8px 8px 15px var(--shadow-color),
+                        -8px -8px 15px rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(94, 114, 228, 0.1);
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+        }
+
+        .tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: none;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            margin-left: 8px;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: var(--card-bg);
+            box-shadow: 5px 5px 10px var(--shadow-color),
+                       -5px -5px 10px rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .neumorphic {
+                padding: 20px;
+            }
+            
+            .tab {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container neumorphic">
+        <div class="tabs">
+            <div class="tab active" id="login-tab">ورود</div>
+            <div class="tab" id="register-tab">ثبت نام</div>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <div class="form-group">
+                <label class="form-label" for="login-username">نام کاربری</label>
+                <input type="text" class="form-control" id="login-username" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="login-password">رمز عبور</label>
+                <input type="password" class="form-control" id="login-password" required>
+            </div>
+
+            <div class="remember-forgot">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="remember-me"> مرا به خاطر بسپار
+                </label>
+                <a href="#" class="forgot-password">فراموشی رمز عبور</a>
+            </div>
+
+            <button type="submit" class="btn">ورود</button>
+            <div class="error-message" id="login-error"></div>
+        </form>
+
+        <form id="register-form" class="auth-form" style="display: none;">
+            <div class="form-group">
+                <label class="form-label" for="register-username">نام کاربری</label>
+                <input type="text" class="form-control" id="register-username" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="register-password">رمز عبور</label>
+                <input type="password" class="form-control" id="register-password" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirm-password">تکرار رمز عبور</label>
+                <input type="password" class="form-control" id="confirm-password" required>
+            </div>
+
+            <button type="submit" class="btn">ثبت نام</button>
+            <div class="error-message" id="register-error"></div>
+        </form>
+    </div>
+
+    <div class="theme-toggle" id="theme-toggle">
+        <span id="theme-icon">🌓</span>
+    </div>
+
+    <script>
+        // تغییر بین تب‌های ورود و ثبت نام
+        document.getElementById('login-tab').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('register-tab').classList.remove('active');
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+        });
+
+        document.getElementById('register-tab').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('login-tab').classList.remove('active');
+            document.getElementById('register-form').style.display = 'block';
+            document.getElementById('login-form').style.display = 'none';
+        });
+
+        // مدیریت تم
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        let currentTheme = localStorage.getItem('theme') || 'system';
+
+        function applyTheme(theme) {
+            let actualTheme = theme;
+            
+            if (theme === 'system') {
+                actualTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            
+            if (actualTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body.style.color = 'white';
+                themeIcon.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                document.body.style.color = 'black';
+                themeIcon.textContent = '☀️';
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'system' ? 
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : 'system';
+            
+            localStorage.setItem('theme', currentTheme);
+            applyTheme(currentTheme);
+        });
+
+        // اعمال تم در ابتدا
+        applyTheme(currentTheme);
+
+        // مدیریت فرم‌ها
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&remember=${rememberMe}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    if (rememberMe && data.token) {
+                        localStorage.setItem('authToken', data.token);
+                    }
+                    window.location.href = 'Finance.html';
+                } else {
+                    document.getElementById('login-error').textContent = data.message;
+                    document.getElementById('login-error').style.display = 'block';
+                }
+            })
+
+            .catch(error => {
+                document.getElementById('login-error').textContent = 'خطا در ارتباط با سرور';
+                document.getElementById('login-error').style.display = 'block';
+            });
+        });
+
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                document.getElementById('register-error').textContent = 'رمز عبور و تکرار آن مطابقت ندارند';
+                document.getElementById('register-error').style.display = 'block';
+                return;
+            }
+
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `action=register&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('ثبت نام با موفقیت انجام شد. لطفا وارد شوید.');
+                    document.getElementById('login-tab').click();
+                    document.getElementById('login-username').value = username;
+                } else {
+                    document.getElementById('register-error').textContent = data.message;
+                    document.getElementById('register-error').style.display = 'block';
+                }
+            })
+            .catch(error => {
+                document.getElementById('register-error').textContent = 'خطا در ارتباط با سرور';
+                document.getElementById('register-error').style.display = 'block';
+            });
+        });
+
+        // بررسی اگر کاربر قبلا لاگین کرده باشد
+        if (localStorage.getItem('authToken')) {
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `action=check_token&token=${localStorage.getItem('authToken')}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = 'Finance.html';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

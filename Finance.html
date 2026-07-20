@@ -1,0 +1,4062 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت مالی شخصی</title>
+    <link rel="icon" type="image/png" href="./photos/icon.png">
+    
+    <!-- اضافه کردن manifest -->
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- متا تگ‌های PWA -->
+    <meta name="theme-color" content="#5e72e4">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./photos/icon.png">
+    
+    <!-- متا تگ‌های SEO -->
+    <meta name="description" content="برنامه مدیریت مالی ">
+    <style>
+        /* فونت Vazir */
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --primary-color: #5e72e4;
+            --secondary-color: #f7fafc;
+            --success-color: #2dce89;
+            --danger-color: #f5365c;
+            --warning-color: #fb6340;
+            --info-color: #11cdef;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #525f7f;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #5e72e4;
+            --secondary-color: #1a1a2e;
+            --success-color: #2dce89;
+            --danger-color: #f5365c;
+            --warning-color: #fb6340;
+            --info-color: #11cdef;
+            --light-color: #16213e;
+            --dark-color: #f8f9fa;
+            --text-color: #e6e6e6;
+            --bg-color: #050a24;
+            --card-bg: #1a1a2e;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* نئومورفیسم */
+        .neumorphic {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 8px 8px 15px var(--shadow-color),
+                        -8px -8px 15px rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .neumorphic:hover {
+            box-shadow: 5px 5px 10px var(--shadow-color),
+                        -5px -5px 10px rgba(255, 255, 255, 0.05);
+        }
+
+        .neumorphic-btn {
+            background: var(--card-bg);
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: 5px 5px 10px var(--shadow-color),
+                       -5px -5px 10px rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .neumorphic-btn:hover {
+            box-shadow: inset 3px 3px 5px var(--shadow-color),
+                        inset -3px -3px 5px rgba(255, 255, 255, 0.05);
+        }
+
+        .neumorphic-btn:active {
+            box-shadow: inset 5px 5px 10px var(--shadow-color),
+                        inset -5px -5px 10px rgba(255, 255, 255, 0.05);
+        }
+
+        .neumorphic-btn.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .neumorphic-btn.success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .neumorphic-btn.danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .neumorphic-btn.warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .neumorphic-btn.info {
+            background: var(--info-color);
+            color: white;
+        }
+
+        /* هدر */
+        .header {
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 302px; /* کنترل عرض ثابت نسبت به هدر */
+            margin: 0 auto; /* وسط‌چین کردن */
+        }
+        
+        .header .logo img {
+            height: 65px;
+            width: auto;
+        }
+        
+        .header-content {
+            text-align: right;
+        }
+        
+        .header-content h1 {
+            font-size: 28px;
+            margin: 0;
+            color: var(--primary-color);
+        }
+        
+        .header-content .date {
+            font-size: 16px;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+
+
+        /* تب‌ها */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            padding: 7px 0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 0 5px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 3px 3px 6px var(--shadow-color),
+                       -3px -3px 6px rgba(255, 255, 255, 0.05);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(94, 114, 228, 0.1);
+        }
+
+        /* محتوا */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* کارت‌ها */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 1px solid rgba(94, 114, 228, 0.2);
+            padding-bottom: 10px;
+        }
+
+        /* داشبورد */
+        .summary-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .summary-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px;
+        }
+
+        .summary-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card .amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .summary-card .sub-amount {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* تراکنش‌ها */
+        .transaction-day {
+            margin-bottom: 20px;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            background: rgba(94, 114, 228, 0.1);
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .transaction-category {
+            background: rgba(94, 114, 228, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .transaction-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .transaction-amount {
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .btn-edit, .btn-delete {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: rgba(251, 99, 64, 0.1);
+            color: var(--warning-color);
+        }
+
+        .btn-delete {
+            background: rgba(245, 54, 92, 0.1);
+            color: var(--danger-color);
+        }
+
+        /* حساب‌ها */
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .account-card {
+            padding: 15px;
+            position: relative;
+        }
+
+        .account-name {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .account-type {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .account-balance {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .account-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* دسته‌بندی‌ها */
+        .categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .category-item {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(94, 114, 228, 0.1);
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .category-actions {
+            margin: 0 0 0 8px;
+            display: none;
+        }
+        
+        .category-item.active .category-actions {
+            display: flex;
+        }
+        
+        .category-item.active .category-actions .neumorphic-btn{
+            margin: 0 2px;
+        }
+
+        /* فرم‌ها و مودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            border: none;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            border: none;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* فیلترها */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* جستجو */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            border: none;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        /* دکمه تغییر تم */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        #floating-add-transaction-btn {
+            position: fixed;
+            bottom: 20px; /* بالاتر از دکمه تغییر تم */
+            right: 20px;
+            z-index: 100;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .transaction-actions .btn-edit,
+        .transaction-actions .btn-delete {
+            display: none;
+        }
+        
+        .transaction-item.active .btn-edit,
+        .transaction-item.active .btn-delete {
+            display: inline-flex; /* یا flex بر حسب طراحی تو */
+        }
+        
+        #logout-btn{
+            position: fixed;
+            padding: 8px 15px;
+            left: 85px;
+            bottom: 25px;
+            z-index: 5;
+        }
+        
+        .analysis-section{
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px dotted gray;
+        }
+
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .summary-cards {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .accounts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 7px 10px;
+            }
+        
+            .tab {
+                flex: 0 0 auto;
+                font-size: 13px;
+                padding: 8px 12px;
+                margin: 0 5px;
+            }
+            
+            .transaction-item {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+        
+            .transaction-info {
+                gap: 6px;
+            }
+        
+            .transaction-category {
+                padding: 2px 6px;
+                font-size: 10px;
+            }
+        
+            .transaction-amount {
+                font-size: 13px;
+                margin: 0 8px;
+            }
+        
+            .btn-edit,
+            .btn-delete {
+                width: 24px;
+                height: 24px;
+                font-size: 12px;
+                margin-left: 4px;
+            }
+            
+            #month-income{
+                font-size: smaller;
+            }
+            #month-expense{
+                font-size: smaller;
+            }
+            
+            .account-card {
+                padding: 10px;
+                font-size: 13px;
+            }
+        
+            .account-name {
+                font-size: 15px;
+            }
+        
+            .account-type {
+                font-size: 12px;
+            }
+        
+        
+        }
+        
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* کلاس‌های نوع تراکنش */
+        .income {
+            color: var(--success-color);
+        }
+
+        .expense {
+            color: var(--danger-color);
+        }
+
+        .debt {
+            color: var(--warning-color);
+        }
+
+        .credit {
+            color: var(--info-color);
+        }
+
+        .transfer {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="header neumorphic">
+        <div class="header-inner">
+            <div class="header-content">
+                <h1>مدیریت مالی شخصی</h1>
+                <div class="date" id="current-date" style="font-weight: bold;">در حال بارگذاری...</div>
+            </div>
+            <div class="logo">
+                <img src="./photos/logo.png" alt="لوگو" />
+            </div>
+            <button id="logout-btn" class="neumorphic-btn danger">
+                خروج 
+            </button>
+        </div>
+    </div>
+
+
+
+    <div class="container">
+        <div class="tabs neumorphic">
+            <div class="tab active" data-tab="dashboard">داشبورد</div>
+            <div class="tab" data-tab="transactions">تراکنش‌ها</div>
+            <div class="tab" data-tab="accounts">حساب‌ها</div>
+            <div class="tab" data-tab="categories">دسته‌بندی‌ها</div>
+            <div class="tab" data-tab="reports">تحلیل پیشرفته</div> 
+        </div>
+
+        <div class="tab-content">
+            <!-- تب داشبورد -->
+            <div id="dashboard" class="tab-pane active">
+                <div style="display: none; justify-content: center;" class="card neumorphic">
+                    <button class="neumorphic-btn primary" id="add-transaction-btn">ثبت تراکنش جدید ➕</button>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="card neumorphic summary-card">
+                        <h3>موجودی قابل برداشت</h3>
+                        <div style="justify-content: center; display: flex;" class="amount" id="available-balance">0 تومان</div>
+                        <div style="justify-content: center; display: flex;" class="sub-amount">دارایی کل: <span id="total-assets">0 تومان</span></div>
+                    </div>
+                    <div class="card neumorphic summary-card">
+                        <h3>وضعیت مالی ماه جاری</h3>
+                        <div style="justify-content: center; display: flex;" class="amount"><span class="income" id="month-income">0 تومان</span> / <span class="expense" id="month-expense">0 تومان</span></div>
+                        <div style="justify-content: center; display: flex;" class="sub-amount">طلب: <span class="credit" id="month-credit">0 تومان</span> / بدهی: <span class="debt" id="month-debt">0 تومان</span></div>
+                    </div>
+                </div>
+
+                <div class="card neumorphic">
+                    <div class="card-title">تراکنش‌های اخیر</div>
+                    <div id="recent-transactions">
+                        <!-- تراکنش‌های ماه جاری اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- تب تراکنش‌ها -->
+            <div id="transactions" class="tab-pane" style="display: none;">
+                <div class="card neumorphic search-box">
+                    <input type="text" class="search-input" id="transaction-search" placeholder="جستجو در تراکنش‌ها...">
+                </div>
+
+                <div class="card neumorphic">
+                    <div class="filters">
+                        <div class="filter-item">
+                            <select class="form-select" id="filter-year">
+                                <option value="all">همه سال‌ها</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="filter-month">
+                                <option value="all">همه ماه‌ها</option>
+                                <option value="1">فروردین</option>
+                                <option value="2">اردیبهشت</option>
+                                <option value="3">خرداد</option>
+                                <option value="4">تیر</option>
+                                <option value="5">مرداد</option>
+                                <option value="6">شهریور</option>
+                                <option value="7">مهر</option>
+                                <option value="8">آبان</option>
+                                <option value="9">آذر</option>
+                                <option value="10">دی</option>
+                                <option value="11">بهمن</option>
+                                <option value="12">اسفند</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="filter-category">
+                                <option value="all">همه دسته‌بندی‌ها</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="filter-type">
+                                <option value="all">همه تراکنش‌ها</option>
+                                <option value="income">واریز</option>
+                                <option value="expense">هزینه</option>
+                                <option value="debt">بدهی</option>
+                                <option value="credit">طلب</option>
+                                <option value="transfer">انتقال</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="filter-account">
+                                <option value="all">همه حساب‌ها</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <button class="neumorphic-btn" id="sort-order">جدید به قدیم</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card neumorphic">
+                    <div id="all-transactions">
+                        <!-- همه تراکنش‌ها اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- تب حساب‌ها -->
+            <div id="accounts" class="tab-pane" style="display: none;">
+                <div class="card neumorphic" style="display: flex; justify-content: center;">
+                    <button class="neumorphic-btn primary" id="add-account-btn">افزودن حساب جدید ➕</button>
+                </div>
+
+                <div class="accounts-grid" id="accounts-list">
+                    <!-- لیست حساب‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+
+            <!-- تب دسته‌بندی‌ها -->
+            <div id="categories" class="tab-pane" style="display: none;">
+                <div class="card neumorphic" style="display: flex; justify-content: center;">
+                    <button class="neumorphic-btn primary" id="add-category-btn">افزودن دسته‌بندی جدید ➕</button>
+                </div>
+
+                <div class="card neumorphic">
+                    <div class="categories-list" id="categories-list">
+                        <!-- لیست دسته‌بندی‌ها اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تب گزارشات -->
+            <div id="reports" class="tab-pane" style="display: none;">
+                <!-- فیلترها -->
+                <div class="card neumorphic">
+                    <div class="filters">
+                        <div class="filter-item">
+                            <select class="form-select" id="report-year">
+                                <option value="all">همه سال‌ها</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="report-month">
+                                <option value="all">همه ماه‌ها</option>
+                                <option value="1">فروردین</option>
+                                <option value="2">اردیبهشت</option>
+                                <option value="3">خرداد</option>
+                                <option value="4">تیر</option>
+                                <option value="5">مرداد</option>
+                                <option value="6">شهریور</option>
+                                <option value="7">مهر</option>
+                                <option value="8">آبان</option>
+                                <option value="9">آذر</option>
+                                <option value="10">دی</option>
+                                <option value="11">بهمن</option>
+                                <option value="12">اسفند</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="report-category">
+                                <option value="all">همه دسته‌بندی‌ها</option>
+                            </select>
+                        </div>
+                        <div class="filter-item" style='display:none;'>
+                            <select class="form-select" id="report-type">
+                                <option value="all">همه تراکنش‌ها</option>
+                                <option value="income">واریز</option>
+                                <option value="expense">هزینه</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <select class="form-select" id="report-account">
+                                <option value="all">همه حساب‌ها</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- خلاصه گزارش -->
+                <div class="summary-cards">
+                    <div class="card neumorphic summary-card" style="text-align:center;">
+                        <h3>درآمد / هزینه</h3>
+                        <div style="display:flex; justify-content:center; gap:20px; font-size:1.2rem; font-weight: bold;">
+                            <div class="income" id="total-income">0 تومان</div>
+                            <span>/</span>
+                            <div class="expense" id="total-expense">0 تومان</div>
+                        </div>
+                        <div class="sub-amount">در بازه انتخابی</div>
+                    </div>
+
+                    <div class="card neumorphic summary-card">
+                        <h3>تراز مالی</h3>
+                        <div style="justify-content: center; display: flex;" class="amount" id="net-balance">0 تومان</div>
+                        <div style="justify-content: center; display: flex;" class="sub-amount">درآمد منهای هزینه</div>
+                    </div>
+                    
+                    <div class="card neumorphic summary-card">
+                        <h3>شاخص سلامت مالی</h3>
+                        <div style="justify-content: center; display: flex;" class="amount" id="fh-balance">0 %</div>
+                        <div style="justify-content: center; display: flex;" class="sub-amount" id=fh-balance-sub-amount>در حال محاسبه ...</div>
+                    </div>
+                    
+                    <div class="card neumorphic summary-card" style = ''>
+                        <h3>بیشترین هزینه</h3>
+                        <div style="justify-content: center; display: flex;" class="amount" id="top-category">-</div>
+                        <div style="justify-content: center; display: flex;" class="sub-amount" id="top-category-amount">0 تومان</div>
+                    </div>
+                    
+                </div>
+            
+                <!-- نمودارها -->
+                <div class="card neumorphic">
+                    <div class="card-title">توزیع هزینه‌ها بر اساس دسته‌بندی</div>
+                    <div class="chart-container" style="position: relative; height:300px; width:100%">
+                        <canvas id="pie-chart" style="box-sizing: border-box; display: block; height: 300px; width: 1130px;" width="1130" height="300"></canvas>
+                    </div>
+                    <!-- بخش تحلیل هوشمند -->
+                    <div id="category-analysis" style="padding: 15px; border-top: 1px solid rgba(94, 114, 228, 0.2);">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">تحلیل هوشمند هزینه‌ها</h3>
+                        <div id="analysis-content"></div>
+                    </div>
+                </div>
+            
+                <div class="card neumorphic">
+                    <div class="card-title">روند درآمد و هزینه در طول زمان</div>
+                    <div class="chart-container" style="position: relative; height:300px; width:100%">
+                        <canvas id="line-chart"></canvas>
+                    </div>
+                </div>
+            
+                <div class="card neumorphic">
+                    <div class="card-title">مقایسه حساب‌ها</div>
+                    <div class="chart-container" style="position: relative; height:300px; width:100%">
+                        <canvas id="bar-chart"></canvas>
+                    </div>
+                </div>
+            
+                <!-- جزئیات گزارش -->
+                <div class="card neumorphic">
+                    <div class="card-title" style="cursor: pointer;" id="toggle-report-details">
+                        جزئیات تراکنش‌ها 
+                        <span id="toggle-icon" style="float: left;">مشاهده تراکنش ها ↓</span>
+                    </div>
+                    <div id="report-details" style="display: none;">
+                        <!-- تراکنش‌های فیلتر شده اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+            
+                <!-- دکمه دانلود گزارش -->
+                <div class="card neumorphic" style="display: flex; justify-content: center; margin-top: 20px;">
+                    <button class="neumorphic-btn primary" id="download-report-pdf">دانلود گزارش PDF</button>
+                    <button class="neumorphic-btn success" style="margin-right: 10px;" id="download-report-excel">دانلود گزارش Excel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ثبت تراکنش جدید -->
+    <div class="modal" id="transaction-modal">
+        <div class="modal-content neumorphic">
+            <div class="modal-header">
+                <div class="modal-title">ثبت تراکنش جدید</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="transaction-form">
+                <input type="hidden" id="transaction-id">
+                <div class="form-group">
+                    <label class="form-label" for="transaction-type">نوع تراکنش</label>
+                    <select class="form-select" id="transaction-type" required>
+                        <option value="expense">هزینه</option>
+                        <option value="income">واریز</option>
+                        <option value="debt">بدهی</option>
+                        <option value="credit">طلب</option>
+                        <option value="transfer">انتقال بین حساب‌ها</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label" for="transaction-day">روز</label>
+                            <select class="form-select" id="transaction-day" required></select>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label" for="transaction-month">ماه</label>
+                            <select class="form-select" id="transaction-month" required>
+                                <option value="1">فروردین</option>
+                                <option value="2">اردیبهشت</option>
+                                <option value="3">خرداد</option>
+                                <option value="4">تیر</option>
+                                <option value="5">مرداد</option>
+                                <option value="6">شهریور</option>
+                                <option value="7">مهر</option>
+                                <option value="8">آبان</option>
+                                <option value="9">آذر</option>
+                                <option value="10">دی</option>
+                                <option value="11">بهمن</option>
+                                <option value="12">اسفند</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label class="form-label" for="transaction-year">سال</label>
+                            <input type="number" class="form-control" id="transaction-year" min="1404" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="transaction-amount">مبلغ (تومان)</label>
+                    <input type="number" class="form-control" id="transaction-amount" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="transaction-description">توضیحات</label>
+                    <input type="text" class="form-control" id="transaction-description" required>
+                </div>
+
+                <div class="form-group" id="from-account-group">
+                    <label class="form-label" for="transaction-from-account">حساب مبدا</label>
+                    <select class="form-select" id="transaction-from-account" required></select>
+                </div>
+
+                <div class="form-group" id="to-account-group" style="display: none;">
+                    <label class="form-label" for="transaction-to-account">حساب مقصد</label>
+                    <select class="form-select" id="transaction-to-account"></select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="transaction-category">دسته‌بندی (اختیاری)</label>
+                    <select class="form-select" id="transaction-category">
+                        <option value="">بدون دسته‌بندی</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="neumorphic-btn close-modal">انصراف</button>
+                    <button type="submit" class="neumorphic-btn primary">ذخیره تراکنش</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- مودال حساب جدید -->
+    <div class="modal" id="account-modal">
+        <div class="modal-content neumorphic">
+            <div class="modal-header">
+                <div class="modal-title">حساب جدید</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="account-form">
+                <input type="hidden" id="account-id">
+                <div class="form-group">
+                    <label class="form-label" for="account-name">نام حساب</label>
+                    <input type="text" class="form-control" id="account-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="account-type">نوع حساب</label>
+                    <select class="form-select" id="account-type" required>
+                        <option value="cash">نقدی</option>
+                        <option value="bank">بانکی</option>
+                        <option value="investment">سرمایه‌گذاری</option>
+                        <option value="saving">پس‌انداز</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="initial-balance-group">
+                    <label class="form-label" for="account-initial-balance">موجودی اولیه (تومان)</label>
+                    <input type="number" class="form-control" id="account-initial-balance" min="0" value="0">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="neumorphic-btn close-modal">انصراف</button>
+                    <button type="submit" class="neumorphic-btn primary">ذخیره حساب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- مودال حذف حساب -->
+    <div class="modal" id="delete-account-modal">
+        <div class="modal-content neumorphic">
+            <div class="modal-header">
+                <div class="modal-title">حذف حساب</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <p id="delete-account-message">آیا مطمئن هستید که می‌خواهید این حساب را حذف کنید؟</p>
+                <div id="transfer-balance-section" style="display: none;">
+                    <p>پس از حذف تراکنش های مربوط به این حساب حذف خواهند شد و موجودی فعلی این حساب به حساب دیگری منتقل میشود. به یاد داشته باشید که محاسبات درامد ها و هزینه ها دچار تغییر خواهند شد. لطفا حساب مقصد را برای انقال وجه انتخاب کنید.</p>
+                    <select class="form-select" id="transfer-to-account"></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="neumorphic-btn close-modal">انصراف</button>
+                <button type="button" class="neumorphic-btn danger" id="confirm-delete-account">حذف حساب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال دسته‌بندی جدید -->
+    <div class="modal" id="category-modal">
+        <div class="modal-content neumorphic">
+            <div class="modal-header">
+                <div class="modal-title">دسته‌بندی جدید</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="category-form">
+                <input type="hidden" id="category-id">
+                <div class="form-group">
+                    <label class="form-label" for="category-name">نام دسته‌بندی</label>
+                    <input type="text" class="form-control" id="category-name" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="neumorphic-btn close-modal">انصراف</button>
+                    <button type="submit" class="neumorphic-btn primary">ذخیره دسته‌بندی</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- مودال مشاهده تراکنش‌های حساب -->
+    <div class="modal" id="account-transactions-modal">
+        <div class="modal-content neumorphic">
+            <div class="modal-header">
+                <div class="modal-title" id="account-transactions-title">تراکنش‌های حساب</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="account-transactions-list">
+                <!-- تراکنش‌های حساب اینجا نمایش داده می‌شوند -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="neumorphic-btn close-modal">بستن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- دکمه تغییر تم -->
+    <div class="theme-toggle neumorphic" id="theme-toggle">
+        <span id="theme-icon">🌓</span>
+    </div>
+    
+    <button id="floating-add-transaction-btn" class="neumorphic-btn primary">➕</button>
+
+    <script>
+        // داده‌های برنامه
+        let appData = {
+            accounts: [],
+            transactions: [],
+            categories: [],
+            settings: {
+                defaultAccount: null,
+                theme: 'system'
+            }
+        };
+
+        // عناصر DOM
+        const DOM = {
+            // تب‌ها
+            tabs: document.querySelectorAll('.tab'),
+            tabPanes: document.querySelectorAll('.tab-pane'),
+
+            // تاریخ
+            currentDate: document.getElementById('current-date'),
+
+            // داشبورد
+            availableBalance: document.getElementById('available-balance'),
+            totalAssets: document.getElementById('total-assets'),
+            monthIncome: document.getElementById('month-income'),
+            monthExpense: document.getElementById('month-expense'),
+            monthCredit: document.getElementById('month-credit'),
+            monthDebt: document.getElementById('month-debt'),
+            recentTransactions: document.getElementById('recent-transactions'),
+
+            // تراکنش‌ها
+            addTransactionBtn: document.getElementById('add-transaction-btn'),
+            transactionSearch: document.getElementById('transaction-search'),
+            filterYear: document.getElementById('filter-year'),
+            filterMonth: document.getElementById('filter-month'),
+            filterCategory: document.getElementById('filter-category'),
+            filterType: document.getElementById('filter-type'),
+            filterAccount: document.getElementById('filter-account'),
+            sortOrder: document.getElementById('sort-order'),
+            allTransactions: document.getElementById('all-transactions'),
+
+            // حساب‌ها
+            addAccountBtn: document.getElementById('add-account-btn'),
+            accountsList: document.getElementById('accounts-list'),
+
+            // دسته‌بندی‌ها
+            addCategoryBtn: document.getElementById('add-category-btn'),
+            categoriesList: document.getElementById('categories-list'),
+
+            // مودال‌ها
+            modals: document.querySelectorAll('.modal'),
+            closeModalBtns: document.querySelectorAll('.close-modal'),
+
+            // مودال تراکنش
+            transactionModal: document.getElementById('transaction-modal'),
+            transactionForm: document.getElementById('transaction-form'),
+            transactionId: document.getElementById('transaction-id'),
+            transactionType: document.getElementById('transaction-type'),
+            transactionDay: document.getElementById('transaction-day'),
+            transactionMonth: document.getElementById('transaction-month'),
+            transactionYear: document.getElementById('transaction-year'),
+            transactionAmount: document.getElementById('transaction-amount'),
+            transactionDescription: document.getElementById('transaction-description'),
+            transactionFromAccount: document.getElementById('transaction-from-account'),
+            transactionToAccount: document.getElementById('transaction-to-account'),
+            fromAccountGroup: document.getElementById('from-account-group'),
+            toAccountGroup: document.getElementById('to-account-group'),
+            transactionCategory: document.getElementById('transaction-category'),
+
+            // مودال حساب
+            accountModal: document.getElementById('account-modal'),
+            accountForm: document.getElementById('account-form'),
+            accountId: document.getElementById('account-id'),
+            accountName: document.getElementById('account-name'),
+            accountType: document.getElementById('account-type'),
+            accountInitialBalance: document.getElementById('account-initial-balance'),
+
+            // مودال حذف حساب
+            deleteAccountModal: document.getElementById('delete-account-modal'),
+            deleteAccountMessage: document.getElementById('delete-account-message'),
+            transferBalanceSection: document.getElementById('transfer-balance-section'),
+            transferToAccount: document.getElementById('transfer-to-account'),
+            confirmDeleteAccount: document.getElementById('confirm-delete-account'),
+
+            // مودال دسته‌بندی
+            categoryModal: document.getElementById('category-modal'),
+            categoryForm: document.getElementById('category-form'),
+            categoryId: document.getElementById('category-id'),
+            categoryName: document.getElementById('category-name'),
+
+            // مودال تراکنش‌های حساب
+            accountTransactionsModal: document.getElementById('account-transactions-modal'),
+            accountTransactionsTitle: document.getElementById('account-transactions-title'),
+            accountTransactionsList: document.getElementById('account-transactions-list'),
+
+            // تغییر تم
+            themeToggle: document.getElementById('theme-toggle'),
+            themeIcon: document.getElementById('theme-icon')
+        };
+
+        // تنظیمات اولیه
+        function init() {
+            // بارگذاری داده‌ها
+            loadData();
+
+            // رویدادهای تب‌ها
+            setupTabs();
+
+            // رویدادهای مودال‌ها
+            setupModals();
+
+            // رویدادهای فرم‌ها
+            setupForms();
+
+            // رویدادهای فیلترها
+            setupFilters();
+
+            // رویداد تغییر تم
+            setupTheme();
+
+            // پر کردن لیست روزها
+            fillDays();
+            
+            fillReportFilters();
+
+            // نمایش تاریخ امروز
+            showCurrentDate();
+
+            // نمایش محتوای اولیه
+            updateUI();
+        }
+        
+        document.getElementById('floating-add-transaction-btn').addEventListener('click', () => {
+            DOM.addTransactionBtn.click();
+        });
+
+
+        // بارگذاری داده‌ها از فایل JSON
+        function loadData() {
+            fetch('load_data.php')
+                .then(response => response.json())
+                .then(data => {
+                    appData = data;      // داده‌ها رو داخل appData بریز
+                    applyTheme(appData.settings.theme);
+                    updateUI();
+                })
+                .catch(error => {
+                    console.error('خطا در بارگذاری داده‌ها:', error);
+                });
+        }
+
+
+        // ذخیره داده‌ها در فایل JSON
+        function saveData() {
+            fetch('save_data.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(appData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (!result.success) {
+                    console.error('ذخیره‌سازی ناموفق:', result.message);
+                    alert('خطا در ذخیره‌سازی داده‌ها');
+                }
+            })
+            .catch(error => {
+                console.error('خطا در ذخیره‌سازی داده‌ها:', error);
+                alert('خطا در ذخیره‌سازی داده‌ها');
+            });
+        }
+
+
+        // تنظیم رویدادهای تب‌ها
+        function setupTabs() {
+            DOM.tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // حذف کلاس active از همه تب‌ها
+                    DOM.tabs.forEach(t => t.classList.remove('active'));
+                    DOM.tabPanes.forEach(p => p.style.display = 'none');
+
+                    // اضافه کردن کلاس active به تب انتخاب شده
+                    tab.classList.add('active');
+                    
+                    // نمایش محتوای مربوطه
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).style.display = 'block';
+
+                    // به‌روزرسانی UI برای تب انتخاب شده
+                    if (tabId === 'dashboard') {
+                        updateDashboard();
+                    } else if (tabId === 'transactions') {
+                        updateTransactionsList();
+                    } else if (tabId === 'accounts') {
+                        updateAccountsList();
+                    } else if (tabId === 'categories') {
+                        updateCategoriesList();
+                    } else if (tabId === 'reports') {
+                        fillReportFilters();
+                        updateReports();
+                    }
+                });
+            });
+        }
+
+        // تنظیم رویدادهای مودال‌ها
+        function setupModals() {
+            // بستن مودال با کلیک روی دکمه بستن
+            DOM.closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modal = btn.closest('.modal');
+                    modal.style.display = 'none';
+                });
+            });
+
+            // بستن مودال با کلیک خارج از آن
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+
+            // مودال تراکنش جدید
+            DOM.addTransactionBtn.addEventListener('click', () => {
+                DOM.transactionId.value = '';
+                DOM.transactionForm.reset();
+                DOM.transactionType.value = 'expense';
+                DOM.transactionCategory.value = '';
+                
+                // دریافت تاریخ امروز به صورت شمسی
+                const today = new Date();
+                const options = { year: 'numeric', month: 'numeric', day: 'numeric', numberingSystem: 'latn' };
+                const persianDate = today.toLocaleDateString('fa-IR', options).split('/');
+                
+                // اطمینان از تبدیل به عدد
+                const day = parseInt(persianDate[2]);
+                const month = parseInt(persianDate[1]);
+                const year = parseInt(persianDate[0]);
+                
+                // تنظیم مقادیر تاریخ
+                DOM.transactionDay.value = day;
+                DOM.transactionMonth.value = month;
+                DOM.transactionYear.value = year;
+                
+                // پر کردن حساب‌ها
+                fillAccountSelects();
+                
+                // نمایش/پنهان کردن فیلدهای مربوط به انتقال
+                toggleTransferFields();
+                
+                DOM.transactionModal.style.display = 'flex';
+            });
+
+            // مودال حساب جدید
+            DOM.addAccountBtn.addEventListener('click', () => {
+                DOM.accountId.value = '';
+                DOM.accountForm.reset();
+                DOM.accountType.value = 'cash';
+                DOM.accountInitialBalance.value = '0';
+                DOM.accountModal.style.display = 'flex';
+            });
+
+            // مودال دسته‌بندی جدید
+            DOM.addCategoryBtn.addEventListener('click', () => {
+                DOM.categoryId.value = '';
+                DOM.categoryForm.reset();
+                DOM.categoryModal.style.display = 'flex';
+            });
+        }
+
+        // تنظیم رویدادهای فرم‌ها
+        function setupForms() {
+            // فرم تراکنش
+            DOM.transactionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveTransaction();
+            });
+
+            // تغییر نوع تراکنش
+            DOM.transactionType.addEventListener('change', toggleTransferFields);
+
+            // فرم حساب
+            DOM.accountForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveAccount();
+            });
+
+            // فرم دسته‌بندی
+            DOM.categoryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveCategory();
+            });
+
+            // تایید حذف حساب
+            DOM.confirmDeleteAccount.addEventListener('click', deleteAccount);
+        }
+
+        // تنظیم رویدادهای فیلترها
+        function setupFilters() {
+            // جستجو
+            DOM.transactionSearch.addEventListener('input', () => {
+                updateTransactionsList();
+            });
+
+            // فیلترها
+            DOM.filterYear.addEventListener('change', updateTransactionsList);
+            DOM.filterMonth.addEventListener('change', updateTransactionsList);
+            DOM.filterCategory.addEventListener('change', updateTransactionsList);
+            DOM.filterType.addEventListener('change', updateTransactionsList);
+            DOM.filterAccount.addEventListener('change', updateTransactionsList);
+
+            // مرتب‌سازی
+            DOM.sortOrder.addEventListener('click', () => {
+                if (DOM.sortOrder.textContent === 'جدید به قدیم') {
+                    DOM.sortOrder.textContent = 'قدیم به جدید';
+                } else {
+                    DOM.sortOrder.textContent = 'جدید به قدیم';
+                }
+                updateTransactionsList();
+            });
+        }
+
+        // تنظیم تم
+        function setupTheme() {
+            // بررسی تم سیستم
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            
+            // ذخیره تم سیستم اگر تنظیم نشده باشد
+            if (!appData.settings.theme || appData.settings.theme === 'system') {
+                appData.settings.theme = 'system';
+                applyTheme('system');
+            }
+
+            // رویداد تغییر تم
+            DOM.themeToggle.addEventListener('click', () => {
+                let newTheme;
+                
+                if (appData.settings.theme === 'system') {
+                    newTheme = systemTheme === 'dark' ? 'light' : 'dark';
+                } else if (appData.settings.theme === 'dark') {
+                    newTheme = 'system';
+                } else {
+                    newTheme = 'system';
+                }
+                
+                appData.settings.theme = newTheme;
+                applyTheme(newTheme);
+                saveData();
+            });
+
+            // رویداد تغییر تم سیستم
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                if (appData.settings.theme === 'system') {
+                    applyTheme('system');
+                }
+            });
+        }
+
+        // اعمال تم
+        function applyTheme(theme) {
+            let actualTheme = theme;
+            
+            if (theme === 'system') {
+                actualTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            
+            if (actualTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                DOM.themeIcon.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                DOM.themeIcon.textContent = '☀️';
+            }
+        }
+
+        // پر کردن لیست روزها
+        function fillDays() {
+            DOM.transactionDay.innerHTML = '';
+            for (let i = 1; i <= 31; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                DOM.transactionDay.appendChild(option);
+            }
+        }
+
+        // نمایش تاریخ امروز
+        function showCurrentDate() {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('fa-IR', options);
+            DOM.currentDate.textContent = today;
+        }
+
+        // پر کردن انتخاب‌گر حساب‌ها
+        function fillAccountSelects() {
+            // حساب مبدا
+            DOM.transactionFromAccount.innerHTML = '';
+            appData.accounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.id;
+                option.textContent = account.name;
+                DOM.transactionFromAccount.appendChild(option);
+            });
+
+            // حساب مقصد (برای انتقال)
+            DOM.transactionToAccount.innerHTML = '';
+            appData.accounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.id;
+                option.textContent = account.name;
+                DOM.transactionToAccount.appendChild(option);
+            });
+
+            // حساب مقصد برای انتقال موجودی هنگام حذف حساب
+            DOM.transferToAccount.innerHTML = '';
+            appData.accounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.id;
+                option.textContent = account.name;
+                DOM.transferToAccount.appendChild(option);
+            });
+
+            // فیلتر حساب در تب تراکنش‌ها
+            DOM.filterAccount.innerHTML = '<option value="all">همه حساب‌ها</option>';
+            appData.accounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.id;
+                option.textContent = account.name;
+                DOM.filterAccount.appendChild(option);
+            });
+        }
+
+        // پر کردن انتخاب‌گر دسته‌بندی‌ها
+        function fillCategorySelects() {
+            // انتخاب‌گر دسته‌بندی در فرم تراکنش
+            DOM.transactionCategory.innerHTML = '<option value="">بدون دسته‌بندی</option>';
+            appData.categories.forEach(category => {
+                if (category.name !== 'بدون دسته‌بندی') {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.name;
+                    DOM.transactionCategory.appendChild(option);
+                }
+            });
+
+            // فیلتر دسته‌بندی در تب تراکنش‌ها
+            DOM.filterCategory.innerHTML = '<option value="all">همه دسته‌بندی‌ها</option>';
+            appData.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                DOM.filterCategory.appendChild(option);
+            });
+        }
+
+        // پر کردن فیلتر سال‌ها
+        function fillYearFilter() {
+            const years = new Set();
+            
+            // استخراج سال‌های منحصر به فرد از تاریخ‌های شمسی
+            appData.transactions.forEach(transaction => {
+                const transactionYear = transaction.date.split('/')[0];
+                years.add(parseInt(transactionYear));
+            });
+            
+            DOM.filterYear.innerHTML = '<option value="all">همه سال‌ها</option>';
+            
+            // مرتب کردن سال‌ها از جدید به قدیم
+            const sortedYears = Array.from(years).sort((a, b) => b - a);
+            sortedYears.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                DOM.filterYear.appendChild(option);
+            });
+            
+            // انتخاب سال جاری به صورت پیش‌فرض
+            const currentYear = new Date().toLocaleDateString('fa-IR', {year: 'numeric'});
+            const currentYearNumber = parseInt(currentYear);
+            const yearOption = Array.from(DOM.filterYear.options).find(opt => parseInt(opt.value) === currentYearNumber);
+            if (yearOption) yearOption.selected = true;
+        }
+
+        // نمایش/پنهان کردن فیلدهای مربوط به انتقال
+        function toggleTransferFields() {
+            if (DOM.transactionType.value === 'transfer') {
+                DOM.fromAccountGroup.querySelector('label').textContent = 'حساب مبدا';
+                DOM.toAccountGroup.style.display = 'block';
+            } else {
+                DOM.fromAccountGroup.querySelector('label').textContent = 'حساب';
+                DOM.toAccountGroup.style.display = 'none';
+            }
+        }
+
+        // ذخیره تراکنش
+        function saveTransaction() {
+            const id = DOM.transactionId.value || 'trn-' + Date.now();
+            const type = DOM.transactionType.value;
+            const day = DOM.transactionDay.value.padStart(2, '0');
+            const month = DOM.transactionMonth.value.padStart(2, '0');
+            const year = DOM.transactionYear.value;
+            const amount = parseInt(DOM.transactionAmount.value);
+            const description = DOM.transactionDescription.value.trim();
+            const fromAccount = DOM.transactionFromAccount.value;
+            const toAccount = DOM.transactionToAccount.value;
+            const category = DOM.transactionCategory.value || 'cat-1'; // بدون دسته‌بندی
+        
+            // **تاریخ شمسی**
+            const date = `${year}/${month}/${day}`; // فرمت 1404/05/12
+        
+            // اعتبارسنجی توضیحات
+            if (!description) {
+                alert('لطفاً توضیحات تراکنش را وارد کنید.');
+                return;
+            }
+        
+            // اعتبارسنجی مبلغ
+            if (amount <= 0) {
+                alert('مبلغ تراکنش باید بیشتر از صفر باشد.');
+                return;
+            }
+        
+            // مقایسه تاریخ با امروز (شمسی)
+            const todayPersian = new Date().toLocaleDateString('fa-IR').split('/');
+            const currentYear = parseInt(todayPersian[0]);
+            const currentMonth = parseInt(todayPersian[1]);
+            const currentDay = parseInt(todayPersian[2]);
+        
+            if (
+                year > currentYear ||
+                (year == currentYear && month > currentMonth) ||
+                (year == currentYear && month == currentMonth && day > currentDay)
+            ) {
+                alert('تاریخ تراکنش نمی‌تواند از تاریخ امروز بیشتر باشد.');
+                return;
+            }
+        
+            // بررسی موجودی برای انتقال
+            if (type === 'transfer') {
+                const fromAccountData = appData.accounts.find(acc => acc.id === fromAccount);
+                if (fromAccountData.balance < amount) {
+                    alert('موجودی حساب مبدا کافی نیست.');
+                    return;
+                }
+                if (fromAccount === toAccount) {
+                    alert('حساب مبدا و مقصد نمی‌توانند یکسان باشند.');
+                    return;
+                }
+            }
+        
+            // پیدا کردن تراکنش برای ویرایش
+            const existingIndex = appData.transactions.findIndex(t => t.id === id);
+        
+            if (existingIndex >= 0) {
+                // ویرایش تراکنش موجود
+                const oldTransaction = appData.transactions[existingIndex];
+        
+                // برگرداندن اثر تراکنش قدیم
+                revertTransactionEffect(oldTransaction);
+        
+                // به‌روزرسانی داده
+                const updatedTransaction = {
+                    ...oldTransaction,
+                    type,
+                    date, // تاریخ شمسی
+                    amount,
+                    description,
+                    fromAccount,
+                    toAccount: type === 'transfer' ? toAccount : null,
+                    category
+                };
+        
+                // اعمال اثر تراکنش جدید
+                applyTransactionEffect(updatedTransaction);
+        
+                // جایگزینی در آرایه
+                appData.transactions[existingIndex] = updatedTransaction;
+            } else {
+                // تراکنش جدید
+                const newTransaction = {
+                    id,
+                    type,
+                    date, // تاریخ شمسی
+                    amount,
+                    description,
+                    fromAccount,
+                    toAccount: type === 'transfer' ? toAccount : null,
+                    category
+                };
+        
+                // اعمال اثر تراکنش
+                applyTransactionEffect(newTransaction);
+        
+                // اضافه کردن تراکنش
+                appData.transactions.push(newTransaction);
+            }
+        
+            // ذخیره و آپدیت UI
+            saveData();
+            updateUI();
+        
+            // بستن مودال
+            DOM.transactionModal.style.display = 'none';
+        }
+
+
+        // اعمال اثر تراکنش بر حساب‌ها
+        function applyTransactionEffect(transaction) {
+            const fromAccount = appData.accounts.find(acc => acc.id === transaction.fromAccount);
+            
+            if (!fromAccount) return;
+            
+            switch (transaction.type) {
+                case 'income':
+                    fromAccount.balance += transaction.amount;
+                    break;
+                case 'expense':
+                    fromAccount.balance -= transaction.amount;
+                    break;
+                case 'debt':
+                    break;
+                case 'credit':
+                    break;
+                case 'transfer':
+                    const toAccount = appData.accounts.find(acc => acc.id === transaction.toAccount);
+                    if (toAccount) {
+                        fromAccount.balance -= transaction.amount;
+                        toAccount.balance += transaction.amount;
+                    }
+                    break;
+            }
+        }
+
+        // برگرداندن اثر تراکنش
+        function revertTransactionEffect(transaction) {
+            const fromAccount = appData.accounts.find(acc => acc.id === transaction.fromAccount);
+            
+            if (!fromAccount) return;
+            
+            switch (transaction.type) {
+                case 'income':
+                    fromAccount.balance -= transaction.amount;
+                    break;
+                case 'expense':
+                    fromAccount.balance += transaction.amount;
+                    break;
+                case 'debt':
+                    break;
+                case 'credit':
+                    break;
+                case 'transfer':
+                    const toAccount = appData.accounts.find(acc => acc.id === transaction.toAccount);
+                    if (toAccount) {
+                        fromAccount.balance += transaction.amount;
+                        toAccount.balance -= transaction.amount;
+                    }
+                    break;
+            }
+        }
+
+        // ذخیره حساب
+        function saveAccount() {
+            const id = DOM.accountId.value || 'acc-' + Date.now();
+            const name = DOM.accountName.value.trim();
+            const type = DOM.accountType.value;
+            const initialBalance = parseInt(DOM.accountInitialBalance.value) || 0;
+            
+            // اعتبارسنجی
+            if (!name) {
+                alert('لطفاً نام حساب را وارد کنید.');
+                return;
+            }
+            
+            // بررسی وجود حساب با همین نام
+            const existingAccount = appData.accounts.find(acc => acc.name === name && acc.id !== id);
+            if (existingAccount) {
+                alert('حسابی با این نام از قبل وجود دارد.');
+                return;
+            }
+            
+            // پیدا کردن حساب موجود برای ویرایش
+            const existingIndex = appData.accounts.findIndex(acc => acc.id === id);
+            
+            if (existingIndex >= 0) {
+                // ویرایش حساب موجود
+                appData.accounts[existingIndex] = {
+                    ...appData.accounts[existingIndex],
+                    name,
+                    type
+                };
+            } else {
+                // ایجاد حساب جدید
+                const newAccount = {
+                    id,
+                    name,
+                    type,
+                    balance: initialBalance,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // اضافه کردن حساب به آرایه
+                appData.accounts.push(newAccount);
+                
+                // اگر موجودی اولیه بیشتر از صفر بود، یک تراکنش واریز ایجاد کنید
+                if (initialBalance > 0) {
+                    const transactionId = 'trn-' + Date.now();
+                
+                    // دریافت تاریخ امروز شمسی با اعداد انگلیسی
+                    const today = new Date();
+                    const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+                    const faDate = today.toLocaleDateString('fa-IR-u-nu-latn', options).split('/');
+                    const formattedDate = `${faDate[0]}/${faDate[1].padStart(2, '0')}/${faDate[2].padStart(2, '0')}`;
+                
+                    const newTransaction = {
+                        id: transactionId,
+                        type: 'income',
+                        date: formattedDate, // تاریخ شمسی با اعداد انگلیسی
+                        amount: initialBalance,
+                        description: 'موجودی اولیه حساب',
+                        fromAccount: id,
+                        toAccount: null,
+                        category: 'cat-1'
+                    };
+                
+                    appData.transactions.push(newTransaction);
+                }
+
+
+                
+                // اگر اولین حساب است، آن را به عنوان حساب پیش‌فرض تنظیم کنید
+                if (appData.accounts.length === 1) {
+                    appData.settings.defaultAccount = id;
+                }
+            }
+            
+            // ذخیره داده‌ها و به‌روزرسانی UI
+            saveData();
+            updateUI();
+            
+            // بستن مودال
+            DOM.accountModal.style.display = 'none';
+        }
+
+        // حذف حساب
+        function deleteAccount() {
+            const accountId = DOM.confirmDeleteAccount.dataset.accountId;
+            const transferToAccountId = DOM.transferToAccount.value;
+        
+            // پیدا کردن حساب مورد نظر
+            const accountIndex = appData.accounts.findIndex(acc => acc.id === accountId);
+            if (accountIndex === -1) return;
+        
+            const account = appData.accounts[accountIndex];
+        
+            // 1. حذف تمام تراکنش‌های income یا expense مربوط به این حساب
+            appData.transactions = appData.transactions.filter(transaction => {
+                const isTarget = transaction.fromAccount === accountId;
+                const isIncomeOrExpense = transaction.type === 'income' || transaction.type === 'expense';
+                return !(isTarget && isIncomeOrExpense);
+            });
+        
+            // 2. تبدیل تراکنش‌های انتقال مربوط به این حساب
+            appData.transactions = appData.transactions.map(transaction => {
+                // اگر مبدا حساب حذف‌شده است (حذف → مقصد واریز می‌گیرد)
+                if (transaction.type === 'transfer' && transaction.fromAccount === accountId) {
+                    return {
+                        ...transaction,
+                        type: 'income',
+                        toAccount: null,
+                        fromAccount: transaction.toAccount,
+                        description: `[تبدیل‌شده] واریز از حساب حذف‌شده "${account.name}"`
+                    };
+                }
+        
+                // اگر مقصد حساب حذف‌شده است (حذف ← مبدا هزینه می‌دهد)
+                if (transaction.type === 'transfer' && transaction.toAccount === accountId) {
+                    return {
+                        ...transaction,
+                        type: 'expense',
+                        toAccount: null,
+                        description: `[تبدیل‌شده] هزینه به حساب حذف‌شده "${account.name}"`
+                    };
+                }
+        
+                return transaction;
+            });
+        
+            // 3. ایجاد تراکنش واریز موجودی باقی‌مانده حساب حذف‌شده
+            if (account.balance > 0 && transferToAccountId) {
+                const transactionId = 'trn-' + Date.now();
+            
+                // تبدیل تاریخ امروز به شمسی با ارقام انگلیسی
+                const today = new Date();
+                const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+                const faDate = today.toLocaleDateString('fa-IR', options); // مثلاً "۱۴۰۴/۰۵/۱۴"
+            
+                // تبدیل ارقام فارسی به انگلیسی
+                const persianToEnglishNumber = str =>
+                    str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+                const formattedDate = persianToEnglishNumber(faDate); // → "1404/05/14"
+            
+                const transferTransaction = {
+                    id: transactionId,
+                    type: 'income',
+                    date: formattedDate,  // ✅ تاریخ شمسی با ارقام انگلیسی
+                    amount: account.balance,
+                    description: `انتقال موجودی باقیمانده از حذف "${account.name}"`,
+                    fromAccount: transferToAccountId,
+                    toAccount: null,
+                    category: 'cat-1'
+                };
+            
+                appData.transactions.push(transferTransaction);
+                applyTransactionEffect(transferTransaction);
+            }
+
+        
+            // 4. حذف حساب از لیست
+            appData.accounts.splice(accountIndex, 1);
+        
+            // 5. تنظیم حساب پیش‌فرض در صورت لزوم
+            if (appData.settings.defaultAccount === accountId && appData.accounts.length > 0) {
+                appData.settings.defaultAccount = appData.accounts[0].id;
+            }
+        
+            // 6. ذخیره و به‌روزرسانی رابط کاربری
+            saveData();
+            updateUI();
+        
+            // 7. بستن مودال
+            DOM.deleteAccountModal.style.display = 'none';
+        }
+
+
+
+        // ذخیره دسته‌بندی
+        function saveCategory() {
+            const id = DOM.categoryId.value || 'cat-' + Date.now();
+            const name = DOM.categoryName.value.trim();
+            
+            // اعتبارسنجی
+            if (!name) {
+                alert('لطفاً نام دسته‌بندی را وارد کنید.');
+                return;
+            }
+            
+            // بررسی وجود دسته‌بندی با همین نام
+            const existingCategory = appData.categories.find(cat => cat.name === name && cat.id !== id);
+            if (existingCategory) {
+                alert('دسته‌بندی با این نام از قبل وجود دارد.');
+                return;
+            }
+            
+            // پیدا کردن دسته‌بندی موجود برای ویرایش
+            const existingIndex = appData.categories.findIndex(cat => cat.id === id);
+            
+            if (existingIndex >= 0) {
+                // ویرایش دسته‌بندی موجود
+                appData.categories[existingIndex].name = name;
+            } else {
+                // ایجاد دسته‌بندی جدید
+                const newCategory = {
+                    id,
+                    name
+                };
+                
+                // اضافه کردن دسته‌بندی به آرایه
+                appData.categories.push(newCategory);
+            }
+            
+            // ذخیره داده‌ها و به‌روزرسانی UI
+            saveData();
+            updateUI();
+            
+            // بستن مودال
+            DOM.categoryModal.style.display = 'none';
+        }
+
+        // ویرایش تراکنش
+        function editTransaction(transactionId) {
+            const transaction = appData.transactions.find(t => t.id === transactionId);
+            if (!transaction) return;
+            
+            
+            // پر کردن فرم با اطلاعات تراکنش
+            DOM.transactionId.value = transaction.id;
+            DOM.transactionType.value = transaction.type;
+            
+            // استخراج تاریخ شمسی از رشته و تنظیم سال، ماه، روز
+            // تاریخ به شکل "1404/05/12" است
+            const persianDate = transaction.date.split('/');  // ["1404", "05", "12"]
+            
+            const year = parseInt(persianDate[0]);
+            const month = parseInt(persianDate[1]);
+            const day = parseInt(persianDate[2]);
+            
+            DOM.transactionYear.value = year;
+            DOM.transactionMonth.value = month;
+            DOM.transactionDay.value = day;
+            
+            DOM.transactionAmount.value = transaction.amount;
+            DOM.transactionDescription.value = transaction.description;
+            
+            fillAccountSelects();
+            DOM.transactionFromAccount.value = transaction.fromAccount;
+            
+            if (transaction.type === 'transfer') {
+                DOM.transactionToAccount.value = transaction.toAccount;
+            }
+            
+            DOM.transactionCategory.value = transaction.category || '';
+            
+            // نمایش/پنهان کردن فیلدهای مربوط به انتقال
+            toggleTransferFields();
+            
+            // نمایش مودال
+            DOM.transactionModal.style.display = 'flex';
+        }
+
+
+        // حذف تراکنش
+        function deleteTransaction(transactionId) {
+            if (!confirm('آیا مطمئن هستید که می‌خواهید این تراکنش را حذف کنید؟')) return;
+            
+            const transactionIndex = appData.transactions.findIndex(t => t.id === transactionId);
+            if (transactionIndex === -1) return;
+            
+            // برگرداندن اثر تراکنش
+            revertTransactionEffect(appData.transactions[transactionIndex]);
+            
+            // حذف تراکنش
+            appData.transactions.splice(transactionIndex, 1);
+            
+            // ذخیره داده‌ها و به‌روزرسانی UI
+            saveData();
+            updateUI();
+        }
+
+        // ویرایش حساب
+        function editAccount(accountId) {
+            const account = appData.accounts.find(acc => acc.id === accountId);
+            if (!account) return;
+            
+            // پر کردن فرم با اطلاعات حساب
+            DOM.accountId.value = account.id;
+            DOM.accountName.value = account.name;
+            DOM.accountType.value = account.type;
+            
+            // نمایش مودال
+            DOM.accountModal.style.display = 'flex';
+        }
+
+        // نمایش مودال حذف حساب
+        function showDeleteAccountModal(accountId) {
+            const account = appData.accounts.find(acc => acc.id === accountId);
+            if (!account) return;
+            
+            // اگر تنها یک حساب باقی مانده باشد
+            if (appData.accounts.length <= 1) {
+                alert('حداقل باید یک حساب وجود داشته باشد.');
+                return;
+            }
+            
+            // تنظیم پیام و بخش انتقال موجودی
+            DOM.deleteAccountMessage.textContent = `آیا مطمئن هستید که می‌خواهید حساب "${account.name}" را حذف کنید؟`;
+            
+            if (account.balance > 0) {
+                DOM.transferBalanceSection.style.display = 'block';
+                
+                // پر کردن لیست حساب‌ها (به جز حساب فعلی)
+                DOM.transferToAccount.innerHTML = '';
+                appData.accounts.forEach(acc => {
+                    if (acc.id !== accountId) {
+                        const option = document.createElement('option');
+                        option.value = acc.id;
+                        option.textContent = acc.name;
+                        DOM.transferToAccount.appendChild(option);
+                    }
+                });
+            } else {
+                DOM.transferBalanceSection.style.display = 'none';
+            }
+            
+            // ذخیره شناسه حساب برای حذف
+            DOM.confirmDeleteAccount.dataset.accountId = accountId;
+            
+            // نمایش مودال
+            DOM.deleteAccountModal.style.display = 'flex';
+        }
+
+        // ویرایش دسته‌بندی
+        function editCategory(categoryId) {
+            const category = appData.categories.find(cat => cat.id === categoryId);
+            if (!category) return;
+            
+            // پر کردن فرم با اطلاعات دسته‌بندی
+            DOM.categoryId.value = category.id;
+            DOM.categoryName.value = category.name;
+            
+            // نمایش مودال
+            DOM.categoryModal.style.display = 'flex';
+        }
+
+        // حذف دسته‌بندی
+        function deleteCategory(categoryId) {
+            // دسته‌بندی "بدون دسته‌بندی" قابل حذف نیست
+            if (categoryId === 'cat-1') {
+                alert('دسته‌بندی "بدون دسته‌بندی" قابل حذف نیست.');
+                return;
+            }
+            
+            if (!confirm('آیا مطمئن هستید که می‌خواهید این دسته‌بندی را حذف کنید؟ تمام تراکنش‌های مربوطه به "بدون دسته‌بندی" تغییر خواهند کرد.')) return;
+            
+            // تغییر دسته‌بندی تراکنش‌های مربوطه
+            appData.transactions.forEach(transaction => {
+                if (transaction.category === categoryId) {
+                    transaction.category = 'cat-1';
+                }
+            });
+            
+            // حذف دسته‌بندی
+            const categoryIndex = appData.categories.findIndex(cat => cat.id === categoryId);
+            if (categoryIndex !== -1) {
+                appData.categories.splice(categoryIndex, 1);
+            }
+            
+            // ذخیره داده‌ها و به‌روزرسانی UI
+            saveData();
+            updateUI();
+        }
+
+        // نمایش تراکنش‌های حساب
+        function showAccountTransactions(accountId) {
+            const account = appData.accounts.find(acc => acc.id === accountId);
+            if (!account) return;
+            
+            // تنظیم عنوان مودال
+            DOM.accountTransactionsTitle.textContent = `تراکنش‌های حساب ${account.name}`;
+            
+            // فیلتر کردن تراکنش‌های مربوط به این حساب
+            const accountTransactions = appData.transactions.filter(t => 
+                t.fromAccount === accountId || t.toAccount === accountId
+            ).sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // نمایش تراکنش‌ها
+            DOM.accountTransactionsList.innerHTML = '';
+            
+            if (accountTransactions.length === 0) {
+                DOM.accountTransactionsList.innerHTML = '<p>تراکنشی برای این حساب وجود ندارد.</p>';
+            } else {
+                accountTransactions.forEach(transaction => {
+                    const category = appData.categories.find(cat => cat.id === transaction.category) || {name: 'بدون دسته‌بندی'};
+                    
+                    const transactionEl = document.createElement('div');
+                    transactionEl.className = 'transaction-item neumorphic fade-in';
+                    
+                    let amountText = '';
+                    let amountClass = '';
+                    
+                    switch (transaction.type) {
+                        case 'income':
+                            amountText = `+${transaction.amount.toLocaleString('fa-IR')}`;
+                            amountClass = 'income';
+                            break;
+                        case 'expense':
+                            amountText = `-${transaction.amount.toLocaleString('fa-IR')}`;
+                            amountClass = 'expense';
+                            break;
+                        case 'debt':
+                            amountText = `-${transaction.amount.toLocaleString('fa-IR')}`;
+                            amountClass = 'debt';
+                            break;
+                        case 'credit':
+                            amountText = `+${transaction.amount.toLocaleString('fa-IR')}`;
+                            amountClass = 'credit';
+                            break;
+                        case 'transfer':
+                            if (transaction.fromAccount === accountId) {
+                                amountText = `-${transaction.amount.toLocaleString('fa-IR')}`;
+                            } else {
+                                amountText = `+${transaction.amount.toLocaleString('fa-IR')}`;
+                            }
+                            amountClass = 'transfer';
+                            break;
+                    }
+                    
+                    transactionEl.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="transaction-category" style="${category.id === 'cat-1' ? 'display:none;' : ''}">${category.name}</div>
+                            <div>${transaction.description}</div>
+                        </div>
+                        <div class="transaction-actions">
+                            <div class="transaction-amount ${amountClass}">${amountText} تومان</div>
+                        </div>
+                    `;
+                    
+                    DOM.accountTransactionsList.appendChild(transactionEl);
+                });
+            }
+            
+            // نمایش مودال
+            DOM.accountTransactionsModal.style.display = 'flex';
+        }
+
+        // به‌روزرسانی UI
+        function updateUI() {
+            // پر کردن انتخاب‌گرها
+            fillAccountSelects();
+            fillCategorySelects();
+            fillYearFilter();
+            
+            // به‌روزرسانی تب‌های مختلف
+            updateDashboard();
+            updateTransactionsList();
+            updateAccountsList();
+            updateCategoriesList();
+        }
+
+        // به‌روزرسانی داشبورد
+        function updateDashboard() {
+        
+            let availableBalance = 0;
+            let totalAssets = 0;
+            let totalDebts = 0;
+            let totalCredits = 0;
+        
+            appData.transactions.forEach(transaction => {
+                switch (transaction.type) {
+                    case 'income':
+                        availableBalance += transaction.amount;
+                        totalAssets += transaction.amount;
+                        break;
+                    case 'expense':
+                        availableBalance -= transaction.amount;
+                        totalAssets -= transaction.amount;
+                        break;
+                    case 'debt':
+                        totalDebts += transaction.amount;
+                        totalAssets -= transaction.amount;
+                        break;
+                    case 'credit':
+                        totalCredits += transaction.amount;
+                        totalAssets += transaction.amount;
+                        break;
+                }
+            });
+        
+            DOM.availableBalance.textContent = availableBalance.toLocaleString('fa-IR') + ' تومان';
+            DOM.totalAssets.textContent = totalAssets.toLocaleString('fa-IR') + ' تومان';
+        
+            // تبدیل ارقام فارسی به انگلیسی
+            function persianToEnglishNumber(str) {
+                return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            }
+        
+            const now = new Date();
+            const faDateStr = new Intl.DateTimeFormat('fa-IR', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(now); // مثال: "۱۴۰۴/۰۵/۱۲"
+        
+            const englishDateStr = persianToEnglishNumber(faDateStr);
+            const [currentYear, currentMonth] = englishDateStr.split('/').map(Number);;
+        
+            let monthIncome = 0;
+            let monthExpense = 0;
+            let monthDebts = 0;
+            let monthCredits = 0;
+        ;
+            appData.transactions.forEach(transaction => {
+                if (!transaction.date) {;
+                    return;
+                }
+        
+                const parts = transaction.date.split('/');
+                if (parts.length !== 3) {
+                    return;
+                }
+        
+                const transactionYear = parseInt(parts[0]);
+                const transactionMonth = parseInt(parts[1]);
+        
+        
+                if (transactionYear === currentYear && transactionMonth === currentMonth) {
+        
+                    switch (transaction.type) {
+                        case 'income':
+                            monthIncome += transaction.amount;
+                            break;
+                        case 'expense':
+                            monthExpense += transaction.amount;
+                            break;
+                        case 'debt':
+                            monthDebts += transaction.amount;
+                            break;
+                        case 'credit':
+                            monthCredits += transaction.amount;
+                            break;
+                    }
+                } else {
+                }
+            });
+        
+            DOM.monthIncome.textContent = monthIncome.toLocaleString('fa-IR') + ' تومان';
+            DOM.monthExpense.textContent = monthExpense.toLocaleString('fa-IR') + ' تومان';
+            DOM.monthDebt.textContent = monthDebts.toLocaleString('fa-IR') + ' تومان';
+            DOM.monthCredit.textContent = monthCredits.toLocaleString('fa-IR') + ' تومان';
+        
+            showRecentTransactions(currentYear, currentMonth);
+        }
+
+
+
+
+        // نمایش تراکنش‌های ماه جاری
+        function showRecentTransactions() {
+            // تبدیل اعداد انگلیسی به فارسی
+            function toPersianNumber(n) {
+                const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+                return n.toString().replace(/\d/g, d => persianDigits[d]);
+            }
+        
+            // تابع برای گرفتن نام روز هفته از روی تاریخ شمسی (رشته "1404/05/12")
+            function getDayName(persianDate) {
+                const days = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+                const [year, month, day] = persianDate.split('/').map(Number);
+        
+                // تبدیل تاریخ شمسی به میلادی (تقریباً دقیق)
+                // این تابع کمکی رو می‌تونید از کتابخانه هم استفاده کنید برای دقت بیشتر
+                function persianToGregorian(jy, jm, jd) {
+                    jy += 1595;
+                    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? ((jm - 1) * 31) : (((jm - 7) * 30) + 186));
+                    let gy = 400 * Math.floor(days / 146097);
+                    days %= 146097;
+                    if (days > 36524) {
+                        gy += 100 * Math.floor(--days / 36524);
+                        days %= 36524;
+                        if (days >= 365) days++;
+                    }
+                    gy += 4 * Math.floor(days / 1461);
+                    days %= 1461;
+                    if (days > 365) {
+                        gy += Math.floor((days - 1) / 365);
+                        days = (days - 1) % 365;
+                    }
+                    let gd = days + 1;
+                    let sal_a = [0, 31, ((gy % 4 == 0 && gy % 100 != 0) || (gy % 400 == 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+                    let gm;
+                    for (gm = 0; gm < 13; gm++) {
+                        let v = sal_a[gm];
+                        if (gd <= v) break;
+                        gd -= v;
+                    }
+                    return new Date(gy, gm - 1, gd);
+                }
+        
+                const gregDate = persianToGregorian(year, month, day);
+                const jsDay = gregDate.getDay(); // یکشنبه=0، شنبه=6
+                // روز هفته در فرهنگ ایرانی شنبه اول هفته است پس اصلاح:
+                const persianDayIndex = (jsDay + 1) % 7;
+                return days[persianDayIndex];
+            }
+        
+            // مرتب‌سازی و انتخاب ۳۰ تراکنش آخر بر اساس تاریخ شمسی (رشته)
+            const sortedTransactions = appData.transactions
+                .slice()
+                .sort((a, b) => {
+                    // تبدیل رشته تاریخ به عدد قابل مقایسه: مثلا 14040512
+                    const dateA = Number(a.date.split('/').map(x => x.padStart(2, '0')).join(''));
+                    const dateB = Number(b.date.split('/').map(x => x.padStart(2, '0')).join(''));
+                    return dateB - dateA;
+                })
+                .slice(0, 30);
+        
+            // گروه‌بندی بر اساس تاریخ (رشته کامل)
+            const transactionsByDay = {};
+            sortedTransactions.forEach(tx => {
+                if (!transactionsByDay[tx.date]) transactionsByDay[tx.date] = [];
+                transactionsByDay[tx.date].push(tx);
+            });
+        
+            // پاک کردن بخش نمایش قبلی
+            DOM.recentTransactions.innerHTML = '';
+        
+            if (sortedTransactions.length === 0) {
+                DOM.recentTransactions.innerHTML = '<p>تراکنشی برای نمایش وجود ندارد.</p>';
+                return;
+            }
+        
+            // نمایش گروه‌های روز به همراه نام روز
+            Object.entries(transactionsByDay).forEach(([date, transactions]) => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'transaction-day';
+        
+                // نمایش تاریخ + نام روز به فارسی + اعداد فارسی
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = `${toPersianNumber(date)} - ${getDayName(date)}`;
+                dayEl.appendChild(dayHeader);
+        
+                transactions.slice().reverse().forEach(transaction => {
+                    const category = appData.categories.find(cat => cat.id === transaction.category) || { name: 'بدون دسته‌بندی' };
+        
+                    const transactionEl = document.createElement('div');
+                    transactionEl.className = 'transaction-item neumorphic fade-in';
+        
+                    let amountText = '';
+                    let amountClass = '';
+        
+                    switch (transaction.type) {
+                        case 'income':
+                            amountText = `${toPersianNumber(transaction.amount)}+`;
+                            amountClass = 'income';
+                            break;
+                        case 'expense':
+                            amountText = `${toPersianNumber(transaction.amount)}-`;
+                            amountClass = 'expense';
+                            break;
+                        case 'debt':
+                            amountText = `${toPersianNumber(transaction.amount)}-`;
+                            amountClass = 'debt';
+                            break;
+                        case 'credit':
+                            amountText = `${toPersianNumber(transaction.amount)}+`;
+                            amountClass = 'credit';
+                            break;
+                        case 'transfer':
+                            amountText = `↔ ${toPersianNumber(transaction.amount)}`;
+                            amountClass = 'transfer';
+                            break;
+                    }
+        
+                    transactionEl.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="transaction-category" style="${category.id === 'cat-1' ? 'display:none;' : ''}">${category.name}</div>
+                            <div>${transaction.description}</div>
+
+                        </div>
+                        <div class="transaction-actions">
+                            <button class="btn-delete" onclick="deleteTransaction('${transaction.id}')">×</button>
+                            <button class="btn-edit" onclick="editTransaction('${transaction.id}')">✎</button>
+                            <div class="transaction-amount ${amountClass}">${amountText} تومان</div>
+                        </div>
+                    `;
+        
+                    dayEl.appendChild(transactionEl);
+                });
+        
+                DOM.recentTransactions.appendChild(dayEl);
+            });
+        }
+
+
+
+
+        // به‌روزرسانی لیست تراکنش‌ها
+        function updateTransactionsList() {
+            // تبدیل اعداد انگلیسی به فارسی
+            function toPersianNumber(n) {
+                const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+                return n.toString().replace(/\d/g, d => persianDigits[d]);
+            }
+        
+            // دریافت نام روز هفته بر اساس تاریخ شمسی (رشته "1404/05/12")
+            function getDayName(persianDate) {
+                const days = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+                const [year, month, day] = persianDate.split('/').map(Number);
+        
+                // تبدیل تقریبی تاریخ شمسی به میلادی برای تعیین روز هفته
+                function persianToGregorian(jy, jm, jd) {
+                    jy += 1595;
+                    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? ((jm - 1) * 31) : (((jm - 7) * 30) + 186));
+                    let gy = 400 * Math.floor(days / 146097);
+                    days %= 146097;
+                    if (days > 36524) {
+                        gy += 100 * Math.floor(--days / 36524);
+                        days %= 36524;
+                        if (days >= 365) days++;
+                    }
+                    gy += 4 * Math.floor(days / 1461);
+                    days %= 1461;
+                    if (days > 365) {
+                        gy += Math.floor((days - 1) / 365);
+                        days = (days - 1) % 365;
+                    }
+                    let gd = days + 1;
+                    let sal_a = [0, 31, ((gy % 4 == 0 && gy % 100 != 0) || (gy % 400 == 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+                    let gm;
+                    for (gm = 0; gm < 13; gm++) {
+                        let v = sal_a[gm];
+                        if (gd <= v) break;
+                        gd -= v;
+                    }
+                    return new Date(gy, gm - 1, gd);
+                }
+        
+                const gregDate = persianToGregorian(year, month, day);
+                const jsDay = gregDate.getDay(); // یکشنبه=0، شنبه=6
+                const persianDayIndex = (jsDay + 1) % 7;
+                return days[persianDayIndex];
+            }
+        
+            // دریافت فیلترها
+            const searchQuery = DOM.transactionSearch.value.toLowerCase();
+            const yearFilter = DOM.filterYear.value;
+            const monthFilter = DOM.filterMonth.value;
+            const categoryFilter = DOM.filterCategory.value;
+            const typeFilter = DOM.filterType.value;
+            const accountFilter = DOM.filterAccount.value;
+            const sortOrder = DOM.sortOrder.textContent === 'جدید به قدیم' ? 'desc' : 'asc';
+        
+            // فیلتر کردن تراکنش‌ها
+            let filteredTransactions = [...appData.transactions];
+        
+            if (searchQuery) {
+                filteredTransactions = filteredTransactions.filter(transaction =>
+                    transaction.description.toLowerCase().includes(searchQuery)
+                );
+            }
+        
+            // فیلتر کردن تراکنش‌ها بر اساس سال
+            if (yearFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => {
+                    // استخراج سال شمسی از تاریخ (فرمت: "1404/05/12")
+                    const transactionYear = transaction.date.split('/')[0];
+                    return parseInt(transactionYear) === parseInt(yearFilter);
+                });
+            }
+            
+            // فیلتر کردن تراکنش‌ها بر اساس ماه
+            if (monthFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => {
+                    // استخراج ماه شمسی از تاریخ (فرمت: "1404/05/12")
+                    const transactionMonth = transaction.date.split('/')[1];
+                    return parseInt(transactionMonth) === parseInt(monthFilter);
+                });
+            }
+        
+            if (categoryFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction =>
+                    transaction.category === categoryFilter
+                );
+            }
+        
+            if (typeFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction =>
+                    transaction.type === typeFilter
+                );
+            }
+        
+            if (accountFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction =>
+                    transaction.fromAccount === accountFilter || transaction.toAccount === accountFilter
+                );
+            }
+        
+            // مرتب‌سازی
+            filteredTransactions.sort((a, b) => {
+                const dateA = new Date(a.date);
+                const dateB = new Date(b.date);
+        
+                return sortOrder === 'desc' ? dateB - dateA : dateA - dateB;
+            });
+        
+            // گروه‌بندی بر اساس تاریخ (رشته کامل)
+            const transactionsByDay = {};
+        
+            filteredTransactions.forEach(transaction => {
+                const fullDate = transaction.date; // فرض می‌کنیم تاریخ به صورت "1404/05/12" است
+        
+                if (!transactionsByDay[fullDate]) {
+                    transactionsByDay[fullDate] = {
+                        date: fullDate,
+                        transactions: []
+                    };
+                }
+        
+                transactionsByDay[fullDate].transactions.push(transaction);
+            });
+        
+            // پاک کردن بخش نمایش قبلی
+            DOM.allTransactions.innerHTML = '';
+        
+            if (filteredTransactions.length === 0) {
+                DOM.allTransactions.innerHTML = '<p>تراکنشی با این فیلترها یافت نشد.</p>';
+                return;
+            }
+        
+            // نمایش گروه‌های روز به همراه نام روز و اعداد فارسی
+            Object.values(transactionsByDay).forEach(day => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'transaction-day';
+        
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+        
+                const persianDate = day.date;
+                dayHeader.textContent = `${toPersianNumber(persianDate)} - ${getDayName(persianDate)}`;
+        
+                dayEl.appendChild(dayHeader);
+        
+                day.transactions.slice().reverse().forEach(transaction => {
+                    const category = appData.categories.find(cat => cat.id === transaction.category) || { name: 'بدون دسته‌بندی' };
+                    const fromAccount = appData.accounts.find(acc => acc.id === transaction.fromAccount);
+                    const toAccount = transaction.toAccount ? appData.accounts.find(acc => acc.id === transaction.toAccount) : null;
+        
+                    const transactionEl = document.createElement('div');
+                    transactionEl.className = 'transaction-item neumorphic fade-in';
+        
+                    let amountText = '';
+                    let amountClass = '';
+                    let description = transaction.description;
+        
+                    switch (transaction.type) {
+                        case 'income':
+                            amountText = `${transaction.amount.toLocaleString('fa-IR')}+`;
+                            amountClass = 'income';
+                            description = `واریز به ${fromAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                        case 'expense':
+                            amountText = `${transaction.amount.toLocaleString('fa-IR')}-`;
+                            amountClass = 'expense';
+                            description = `هزینه از ${fromAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                        case 'debt':
+                            amountText = `${transaction.amount.toLocaleString('fa-IR')}-`;
+                            amountClass = 'debt';
+                            description = `بدهی به ${fromAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                        case 'credit':
+                            amountText = `${transaction.amount.toLocaleString('fa-IR')}+`;
+                            amountClass = 'credit';
+                            description = `طلب از ${fromAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                        case 'transfer':
+                            amountText = `↔ ${transaction.amount.toLocaleString('fa-IR')}`;
+                            amountClass = 'transfer';
+                            description = `انتقال از ${fromAccount?.name || 'حساب نامشخص'} به ${toAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                    }
+        
+                    transactionEl.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="transaction-category" style="${category.id === 'cat-1' ? 'display:none;' : ''}">${category.name}</div>
+                            <div>${description}</div>
+                        </div>
+                        <div class="transaction-actions">
+                            <button class="btn-delete" onclick="deleteTransaction('${transaction.id}')">×</button>
+                            <button class="btn-edit" onclick="editTransaction('${transaction.id}')">✎</button>
+                            <div class="transaction-amount ${amountClass}">${amountText} تومان</div>
+                        </div>
+                    `;
+        
+                    dayEl.appendChild(transactionEl);
+                });
+        
+                DOM.allTransactions.appendChild(dayEl);
+            });
+        }
+
+
+        // به‌روزرسانی لیست حساب‌ها
+        function updateAccountsList() {
+            DOM.accountsList.innerHTML = '';
+            
+            if (appData.accounts.length === 0) {
+                DOM.accountsList.innerHTML = '<p>حسابی ثبت نشده است.</p>';
+                return;
+            }
+            
+            appData.accounts.forEach(account => {
+                const accountEl = document.createElement('div');
+                accountEl.className = 'account-card neumorphic fade-in';
+                
+                let typeText = '';
+                switch (account.type) {
+                    case 'cash':
+                        typeText = 'نقدی';
+                        break;
+                    case 'bank':
+                        typeText = 'بانکی';
+                        break;
+                    case 'investment':
+                        typeText = 'سرمایه‌گذاری';
+                        break;
+                    case 'saving':
+                        typeText = 'پس‌انداز';
+                        break;
+                }
+                
+                accountEl.innerHTML = `
+                    <div class="account-name">${account.name}</div>
+                    <div class="account-type">${typeText}</div>
+                    <div class="account-balance">${account.balance.toLocaleString('fa-IR')} تومان</div>
+                    <div class="account-actions">
+                        <button class="neumorphic-btn" style="margin-left:5px; background: #007eff; color: #fff;" onclick="showAccountTransactions('${account.id}')">مشاهده تراکنش‌ها</button>
+                        <div>
+                            <button class="neumorphic-btn warning" style="margin-left:5px" onclick="editAccount('${account.id}')">ویرایش</button>
+                            <button class="neumorphic-btn danger" style="margin-left:5px" onclick="showDeleteAccountModal('${account.id}')">حذف</button>
+                        </div>
+                    </div>
+                `;
+                
+                DOM.accountsList.appendChild(accountEl);
+            });
+        }
+
+        // به‌روزرسانی لیست دسته‌بندی‌ها
+        function updateCategoriesList() {
+            DOM.categoriesList.innerHTML = '';
+            
+            if (appData.categories.length === 0) {
+                DOM.categoriesList.innerHTML = '<p>دسته‌بندی ثبت نشده است.</p>';
+                return;
+            }
+            
+            appData.categories.forEach(category => {
+                const categoryEl = document.createElement('div');
+                categoryEl.className = 'category-item fade-in';
+                
+                categoryEl.innerHTML = `
+                    ${category.id !== 'cat-1' ? `
+                        <div class="category-actions">
+                            <button class="neumorphic-btn warning" onclick="editCategory('${category.id}')">✎</button>
+                            <button class="neumorphic-btn danger" onclick="deleteCategory('${category.id}')">×</button>
+                        </div>
+                    ` : ''}
+                    <div>${category.name}</div>
+                `;
+
+                
+                DOM.categoriesList.appendChild(categoryEl);
+            });
+        }
+        
+
+        // شروع برنامه
+                /**
+         * تابع بررسی و به‌روزرسانی موجودی حساب‌ها
+         * این تابع هر 1 ثانیه اجرا می‌شود و موجودی حساب‌ها را از صفر محاسبه می‌کند
+         * در صورت وجود اختلاف، مقدار صحیح را در حساب‌ها ذخیره می‌کند
+         */
+        function verifyAndUpdateBalances() {
+            // 1. ایجاد یک شیء برای ذخیره موجودی محاسبه شده هر حساب
+            const calculatedBalances = {};
+            
+            // 2. مقداردهی اولیه با موجودی اولیه هر حساب
+            appData.accounts.forEach(account => {
+                calculatedBalances[account.id] = 0;
+            });
+            
+            // 3. محاسبه موجودی از روی تراکنش‌ها
+            appData.transactions.forEach(transaction => {
+                switch(transaction.type) {
+                    case 'income':
+                        if (calculatedBalances[transaction.fromAccount] !== undefined) {
+                            calculatedBalances[transaction.fromAccount] += transaction.amount;
+                        }
+                        break;
+                        
+                    case 'expense':
+                        if (calculatedBalances[transaction.fromAccount] !== undefined) {
+                            calculatedBalances[transaction.fromAccount] -= transaction.amount;
+                        }
+                        break;
+                        
+                    case 'transfer':
+                        if (calculatedBalances[transaction.fromAccount] !== undefined) {
+                            calculatedBalances[transaction.fromAccount] -= transaction.amount;
+                        }
+                        if (transaction.toAccount && calculatedBalances[transaction.toAccount] !== undefined) {
+                            calculatedBalances[transaction.toAccount] += transaction.amount;
+                        }
+                        break;
+                        
+                    // بدهی و طلب تاثیری در موجودی ندارند
+                    case 'debt':
+                    case 'credit':
+                        break;
+                }
+            });
+            
+            // 4. مقایسه با موجودی فعلی حساب‌ها و به‌روزرسانی در صورت نیاز
+            let needsUpdate = false;
+            
+            appData.accounts.forEach(account => {
+                if (account.balance !== calculatedBalances[account.id]) {
+                    console.warn(`اختلاف موجودی در حساب ${account.name}: 
+                        مقدار فعلی ${account.balance} - مقدار محاسبه شده ${calculatedBalances[account.id]}`);
+                    
+                    account.balance = calculatedBalances[account.id];
+                    needsUpdate = true;
+                }
+            });
+            
+            // 5. ذخیره داده‌ها در صورت نیاز به به‌روزرسانی
+            if (needsUpdate) {
+                saveData();
+                updateUI(); // به‌روزرسانی رابط کاربری
+            }
+        }
+        
+        // تنظیم تایمر برای اجرای هر 1 ثانیه
+        let balanceCheckInterval = null;
+        
+        function startBalanceVerification() {
+            // اگر تایمر از قبل فعال بود، آن را متوقف کنیم
+            if (balanceCheckInterval) {
+                clearInterval(balanceCheckInterval);
+            }
+            
+            // اجرای اولیه بلافاصله
+            verifyAndUpdateBalances();
+            
+            // تنظیم تایمر برای اجرای هر 1 ثانیه
+            balanceCheckInterval = setInterval(verifyAndUpdateBalances, 10000);
+        }
+        
+        function stopBalanceVerification() {
+            if (balanceCheckInterval) {
+                clearInterval(balanceCheckInterval);
+                balanceCheckInterval = null;
+            }
+        }
+        
+        // باز و بسته کردن دکمه های مربوط به دسته بندی ها
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoriesList = document.getElementById('categories-list');
+        
+            if (!categoriesList) {
+                console.warn('عنصر categories-list پیدا نشد.');
+                return;
+            }
+        
+            categoriesList.addEventListener('click', function (e) {
+                const item = e.target.closest('.category-item');
+        
+                if (!item) {
+                    return;
+                }
+        
+                // اگه روی دکمه‌های اکشن کلیک شده باشه، کاری نکن
+                if (e.target.closest('.category-actions')) {
+                    return;
+                }
+        
+                // حذف active از همه
+                document.querySelectorAll('.category-item').forEach(el => el.classList.remove('active'));
+        
+                // افزودن یا حذف active به آیتم کلیک‌شده
+                item.classList.toggle('active');
+            });
+        
+            // کلیک بیرون برای بستن
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.category-item')) {
+                    document.querySelectorAll('.category-item').forEach(el => el.classList.remove('active'));
+                }
+            });
+        });
+        
+        // نشان دادن دکمه های حذف و ویرایش تراکنش ها
+        document.addEventListener('DOMContentLoaded', function () {
+            const container = document.getElementById('all-transactions');
+        
+            if (!container) {
+                console.warn('⚠️ عنصر all-transactions پیدا نشد.');
+                return;
+            }
+        
+        
+            container.addEventListener('click', function (e) {
+                const item = e.target.closest('.transaction-item');
+                if (!item) {
+                    return;
+                }
+        
+                // اگر روی دکمه‌های داخلی کلیک شده، کلاس رو دست نزن
+                if (e.target.closest('.btn-edit') || e.target.closest('.btn-delete')) {
+                    return;
+                }
+        
+                // حذف active از سایر آیتم‌ها
+                document.querySelectorAll('.transaction-item.active').forEach(el => {
+                    if (el !== item) {
+                        el.classList.remove('active');
+                    }
+                });
+        
+                // فعال یا غیرفعال کردن آیتم فعلی
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                } else {
+                    item.classList.add('active');
+                }
+            });
+        
+            // کلیک بیرونی برای بستن دکمه‌ها
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.transaction-item')) {
+                    document.querySelectorAll('.transaction-item.active').forEach(el => el.classList.remove('active'));
+                }
+            });
+        });
+        
+        // تابع خروج از سیستم
+        function logout() {
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=logout'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // حذف توکن از localStorage
+                    localStorage.removeItem('authToken');
+                    // حذف session
+                    sessionStorage.clear();
+                    // هدایت به صفحه ورود
+                    window.location.href = 'index.html';
+                }
+            })
+            .catch(error => {
+                console.error('خطا در خروج:', error);
+            });
+        }
+        
+        // اضافه کردن رویداد به دکمه خروج
+        document.getElementById('logout-btn').addEventListener('click', logout);
+        
+        // متغیرهای نمودارها
+        let pieChart, lineChart, barChart;
+        
+        // تابع به‌روزرسانی گزارشات
+        function updateReports() {
+            // دریافت فیلترها
+            const yearFilter = document.getElementById('report-year').value;
+            const monthFilter = document.getElementById('report-month').value;
+            const categoryFilter = document.getElementById('report-category').value;
+            const typeFilter = document.getElementById('report-type').value;
+            const accountFilter = document.getElementById('report-account').value;
+        
+            // فیلتر کردن تراکنش‌ها
+            let filteredTransactions = [...appData.transactions];
+            
+            // فیلتر بر اساس سال
+            if (yearFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => {
+                    const transactionYear = transaction.date.split('/')[0];
+                    return parseInt(transactionYear) === parseInt(yearFilter);
+                });
+            }
+            
+            // فیلتر بر اساس ماه
+            if (monthFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => {
+                    const transactionMonth = transaction.date.split('/')[1];
+                    return parseInt(transactionMonth) === parseInt(monthFilter);
+                });
+            }
+            
+            // فیلتر بر اساس دسته‌بندی
+            if (categoryFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => 
+                    transaction.category === categoryFilter
+                );
+            }
+            
+            // فیلتر بر اساس نوع
+            if (typeFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => 
+                    transaction.type === typeFilter
+                );
+            }
+            
+            // فیلتر بر اساس حساب
+            if (accountFilter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(transaction => 
+                    transaction.fromAccount === accountFilter || transaction.toAccount === accountFilter
+                );
+            }
+        
+            // محاسبه خلاصه گزارش با در نظر گرفتن تراکنش‌های انتقال
+            calculateReportSummary(filteredTransactions);
+            
+            // به‌روزرسانی نمودارها
+            updateCharts(filteredTransactions);
+            
+            // نمایش جزئیات
+            showReportDetails(filteredTransactions);
+        }
+        
+        // تابع محاسبه خلاصه گزارش
+        // تابع محاسبه خلاصه گزارش با در نظر گرفتن تراکنش‌های انتقال
+        function calculateReportSummary(transactions) {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let totalTransfersIn = 0;
+            let totalTransfersOut = 0;
+            let categoryExpenses = {};
+            
+            // بررسی آیا فیلتر حساب روی یک حساب خاص تنظیم شده است
+            const accountFilter = document.getElementById('report-account').value;
+            const isAccountFiltered = accountFilter !== 'all';
+            
+            transactions.forEach(transaction => {
+                if (transaction.type === 'income') {
+                    totalIncome += transaction.amount;
+                } else if (transaction.type === 'expense') {
+                    totalExpense += transaction.amount;
+                    
+                    // محاسبه هزینه‌های هر دسته‌بندی
+                    const category = appData.categories.find(cat => cat.id === transaction.category) || {name: 'بدون دسته‌بندی'};
+                    if (!categoryExpenses[category.name]) {
+                        categoryExpenses[category.name] = 0;
+                    }
+                    categoryExpenses[category.name] += transaction.amount;
+                } else if (transaction.type === 'transfer' && isAccountFiltered) {
+                    // فقط اگر فیلتر حساب فعال است، انتقالات را محاسبه می‌کنیم
+                    if (transaction.fromAccount === accountFilter) {
+                        totalTransfersOut += transaction.amount;
+                    }
+                    if (transaction.toAccount === accountFilter) {
+                        totalTransfersIn += transaction.amount;
+                    }
+                }
+            });
+            
+            // نمایش خلاصه
+            document.getElementById('total-income').textContent = 
+                (totalIncome + (isAccountFiltered ? totalTransfersIn : 0)).toLocaleString('fa-IR') + ' تومان';
+            document.getElementById('total-expense').textContent = 
+                (totalExpense + (isAccountFiltered ? totalTransfersOut : 0)).toLocaleString('fa-IR') + ' تومان';
+            
+            const netBalance = (totalIncome + (isAccountFiltered ? totalTransfersIn : 0)) - 
+                              (totalExpense + (isAccountFiltered ? totalTransfersOut : 0));
+            
+            document.getElementById('net-balance').textContent = netBalance.toLocaleString('fa-IR') + ' تومان';
+            
+            // محاسبه شاخص سلامت مالی (در صورت نیاز)
+            const fhBalance = calculateFinancialHealth(totalIncome, totalExpense, totalTransfersIn, totalTransfersOut, isAccountFiltered);
+            document.getElementById('fh-balance').textContent = fhBalance.percentage + '%';
+            document.getElementById('fh-balance-sub-amount').textContent = fhBalance.message;
+            
+            // پیدا کردن پرخرج‌ترین دسته‌بندی
+            let topCategory = '-';
+            let topCategoryAmount = 0;
+            
+            for (const [category, amount] of Object.entries(categoryExpenses)) {
+                if (amount > topCategoryAmount) {
+                    topCategory = category;
+                    topCategoryAmount = amount;
+                }
+            }
+            
+            document.getElementById('top-category').textContent = topCategory;
+            document.getElementById('top-category-amount').textContent = topCategoryAmount.toLocaleString('fa-IR') + ' تومان';
+        }
+        
+        // تابع محاسبه شاخص سلامت مالی
+        function calculateFinancialHealth(income, expense, transfersIn, transfersOut, isAccountFiltered) {
+            // بررسی آیا فیلتر دسته‌بندی روی "همه" تنظیم نشده است
+            const categoryFilter = document.getElementById('report-category').value;
+            if (categoryFilter !== 'all') {
+                return {
+                    percentage: '-',
+                    message: 'لطفاً فیلتر دسته‌بندی را روی "همه" قرار دهید تا شاخص مالی محاسبه شود',
+                    details: null
+                };
+            }
+        
+            // محاسبه درآمد و هزینه خالص با در نظر گرفتن انتقالات
+            const netIncome = income + (isAccountFiltered ? transfersIn : 0);
+            const netExpense = expense + (isAccountFiltered ? transfersOut : 0);
+            
+            // محاسبه نسبت پس‌انداز
+            const savings = netIncome - netExpense;
+            const savingsRatio = netIncome > 0 ? (savings / netIncome) * 100 : 0;
+            
+            // محاسبه نسبت هزینه به درآمد
+            const expenseRatio = netIncome > 0 ? (netExpense / netIncome) * 100 : 100;
+            
+            // محاسبه امتیاز سلامت مالی (0-100)
+            let score = 0;
+            
+            // امتیاز نسبت پس‌انداز (50% وزن)
+            if (savingsRatio >= 20) {
+                score += 50;
+            } else if (savingsRatio >= 10) {
+                score += 30 + (savingsRatio - 10) * 2;
+            } else if (savingsRatio >= 0) {
+                score += savingsRatio * 3;
+            }
+            
+            // امتیاز نسبت هزینه به درآمد (30% وزن)
+            if (expenseRatio <= 80) {
+                score += 30;
+            } else if (expenseRatio <= 100) {
+                score += 30 - (expenseRatio - 80) * 1.5;
+            } else {
+                score += Math.max(0, 30 - (expenseRatio - 100) * 0.5);
+            }
+            
+            // امتیاز ثبات مالی (20% وزن)
+            score += 20;
+            
+            // محدود کردن امتیاز بین 0 تا 100
+            score = Math.max(0, Math.min(100, Math.round(score)));
+            
+            // تعیین وضعیت مالی
+            let status, message;
+            if (score >= 80) {
+                status = "عالی";
+                message = "وضعیت مالی شما بسیار خوب است!";
+            } else if (score >= 60) {
+                status = "خوب";
+                message = "وضعیت مالی شما مطلوب است.";
+            } else if (score >= 40) {
+                status = "متوسط";
+                message = "وضعیت مالی شما نیاز به توجه دارد.";
+            } else if (score >= 20) {
+                status = "ضعیف";
+                message = "وضعیت مالی شما نامطلوب است.";
+            } else {
+                status = "بحرانی";
+                message = "وضعیت مالی شما در حالت بحرانی است.";
+            }
+            
+            return {
+                percentage: score,
+                message: `وضعیت: ${status} - ${message}`,
+                details: {
+                    savingsRatio: savingsRatio.toFixed(1),
+                    expenseRatio: expenseRatio.toFixed(1),
+                    netIncome: netIncome,
+                    netExpense: netExpense
+                }
+            };
+        }
+        
+        // تابع به‌روزرسانی نمودارها
+        function updateCharts(transactions) {
+            // داده‌های نمودار دایره‌ای (توزیع هزینه‌ها)
+            const pieData = preparePieChartData(transactions);
+            updatePieChart(pieData.labels, pieData.data, pieData.colors);
+            
+            // داده‌های نمودار خطی (روند درآمد و هزینه)
+            const lineData = prepareLineChartData(transactions);
+            updateLineChart(lineData.labels, lineData.incomeData, lineData.expenseData);
+            
+            // داده‌های نمودار ستونی (مقایسه حساب‌ها)
+            const barData = prepareBarChartData(transactions);
+            updateBarChart(barData.labels, barData.incomeData, barData.expenseData);
+        }
+        
+        // آماده‌سازی داده‌های نمودار دایره‌ای
+        function preparePieChartData(transactions) {
+            const categoryExpenses = {};
+            
+            // محاسبه هزینه‌های هر دسته‌بندی
+            transactions.forEach(transaction => {
+                if (transaction.type === 'expense') {
+                    const category = appData.categories.find(cat => cat.id === transaction.category) || {name: 'بدون دسته‌بندی'};
+                    if (!categoryExpenses[category.name]) {
+                        categoryExpenses[category.name] = 0;
+                    }
+                    categoryExpenses[category.name] += transaction.amount;
+                }
+            });
+            
+            // تبدیل به فرمت مورد نیاز برای نمودار
+            const labels = Object.keys(categoryExpenses);
+            const data = Object.values(categoryExpenses);
+            
+            // رنگ‌های متنوع برای هر دسته‌بندی
+            const colors = [
+                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', 
+                '#9966FF', '#FF9F40', '#8AC24A', '#607D8B',
+                '#E91E63', '#3F51B5', '#009688', '#795548'
+            ].slice(0, labels.length);
+            
+            return { labels, data, colors };
+        }
+        
+        // به‌روزرسانی نمودار دایره‌ای
+        function updatePieChart(labels, data, colors) {
+            const ctx = document.getElementById('pie-chart').getContext('2d');
+            
+            // اگر نمودار از قبل وجود دارد، آن را نابود کنید
+            if (pieChart) {
+                pieChart.destroy();
+            }
+            
+            pieChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true,
+                            labels: {
+                                boxWidth: 10,
+                                padding: 5,
+                                font: {
+                                    size: 10
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        
+            // دریافت وضعیت فیلترها
+            const categoryFilter = document.getElementById('report-category').value;
+            const accountFilter = document.getElementById('report-account').value;
+            const yearFilter = document.getElementById('report-year').value;
+            const monthFilter = document.getElementById('report-month').value;
+            
+            // فقط اگر فیلتر دسته‌بندی و حساب روی "همه" باشد تحلیل انجام شود
+            if (categoryFilter === 'all' && accountFilter === 'all') {
+                // فیلتر کردن تراکنش‌ها بر اساس سال و ماه (اگر تنظیم شده باشند)
+                let filteredTransactions = [...appData.transactions];
+                
+                if (yearFilter !== 'all') {
+                    filteredTransactions = filteredTransactions.filter(t => 
+                        parseInt(t.date.split('/')[0]) === parseInt(yearFilter)
+                    );
+                }
+                
+                if (monthFilter !== 'all') {
+                    filteredTransactions = filteredTransactions.filter(t => 
+                        parseInt(t.date.split('/')[1]) === parseInt(monthFilter)
+                    );
+                }
+                
+                // اجرای تحلیل
+                analyzeCategorySpending(filteredTransactions);
+            } else {
+                // اگر فیلترها روی "همه" نبودند، پیام مناسب نمایش داده شود
+                document.getElementById('analysis-content').innerHTML = `
+                    <div style="color: var(--warning-color); text-align: center; padding: 10px;">
+                        برای مشاهده تحلیل کامل هزینه‌ها، لطفاً فیلترهای "دسته‌بندی" و "حساب" را روی "همه" قرار دهید.
+                    </div>
+                `;
+            }
+        }
+        
+        // لیست دسته‌بندی‌های غیرضروری (می‌تواند از سرور هم دریافت شود)
+        const unnecessaryCategories = [
+            {name: "خریدهای impulsive", description: "خریدهای بدون برنامه‌ریزی و لحظه‌ای"},
+            {name: "هزینه‌های تفریحی زیاد", description: "تفریحات بیش از حد معمول و پرهزینه"},
+            {name: "رستوران‌های گران‌قیمت", description: "صرف غذا در مکان‌های لوکس و گران"},
+            {name: "خریدهای لوکس", description: "کالاهای غیرضروری و برندهای لوکس"},
+            {name: "اشتراک‌های غیراستفاده", description: "اشتراک‌ها و سرویس‌هایی که استفاده نمی‌کنید"},
+            {name: "هزینه‌های مکرر کوچک", description: "هزینه‌های کوچک ولی با تکرار زیاد"},
+            {name: "قهوه و نوشیدنی‌های گران", description: "خرید قهوه و نوشیدنی‌های آماده و پرهزینه"},
+            {name: "خرید لباس زیاد", description: "خرید لباس و کفش غیرضروری یا بیش از حد"},
+            {name: "هدایای گران‌قیمت", description: "خرید هدایا لوکس و غیرضروری"},
+            {name: "تفریحات آنلاین پرهزینه", description: "بازی‌ها، اپلیکیشن‌ها یا سرویس‌های آنلاین گران"},
+            {name: "هزینه تاکسی و حمل‌ونقل زیاد", description: "استفاده بیش از حد از تاکسی یا سرویس‌های حمل‌ونقل پرهزینه"},
+            {name: "خرید تنقلات و اسنک‌ها", description: "خرید خوراکی‌های غیرضروری و پرهزینه"},
+            {name: "سفرهای کوتاه غیرضروری", description: "هزینه سفرهای کوتاه و تفریحات فوری"},
+            {name: "کافی‌شاپ و رستوران زنجیره‌ای", description: "خورد و خوراک روزانه در مکان‌های پرهزینه"},
+            {name: "دستگاه‌ها و ابزار غیرضروری", description: "خرید گجت‌ها یا ابزارهایی که استفاده کمی دارند"}
+        ];
+
+        
+        // تابع تحلیل هزینه‌ها
+        function analyzeCategorySpending(transactions) {
+            const analysisContent = document.getElementById('analysis-content');
+            analysisContent.innerHTML = '';
+        
+            // 1. گروه‌بندی هزینه‌ها بر اساس دسته‌بندی
+            const categorySpending = {};
+            const accountCategorySpending = {};
+        
+            transactions.forEach(transaction => {
+                if (transaction.type === 'expense') {
+                    const category = appData.categories.find(c => c.id === transaction.category) || { name: 'بدون دسته‌بندی' };
+                    const account = appData.accounts.find(a => a.id === transaction.fromAccount) || { name: 'حساب نامشخص' };
+        
+                    // محاسبه هزینه بر اساس دسته‌بندی
+                    categorySpending[category.name] = (categorySpending[category.name] || 0) + transaction.amount;
+        
+                    // محاسبه هزینه بر اساس حساب و دسته‌بندی
+                    if (!accountCategorySpending[account.name]) accountCategorySpending[account.name] = {};
+                    accountCategorySpending[account.name][category.name] = (accountCategorySpending[account.name][category.name] || 0) + transaction.amount;
+                }
+            });
+        
+            // 2. شناسایی پرخرج‌ترین دسته‌بندی برای هر حساب
+            let analysisHTML = '<div class="analysis-section"><h4>پرخرج‌ترین دسته‌بندی‌ها برای هر حساب:</h4><ul>';
+            Object.keys(accountCategorySpending).forEach(accountName => {
+                const categories = accountCategorySpending[accountName];
+                let maxAmount = 0;
+                let topCategory = '';
+        
+                Object.keys(categories).forEach(categoryName => {
+                    if (categories[categoryName] > maxAmount) {
+                        maxAmount = categories[categoryName];
+                        topCategory = categoryName;
+                    }
+                });
+        
+                if (topCategory) {
+                    analysisHTML += `<li><strong>${accountName}:</strong> ${topCategory} (${maxAmount.toLocaleString('fa-IR')} تومان)</li>`;
+                }
+            });
+            analysisHTML += '</ul></div>';
+        
+            // 3. شناسایی دسته‌بندی‌های غیرضروری
+            analysisHTML += '<div class="analysis-section"><h4>دسته‌بندی‌های با احتمال غیرضروری:</h4><ul>';
+            Object.keys(categorySpending).forEach(categoryName => {
+                const matchedUnnecessary = unnecessaryCategories.find(uc =>
+                    categoryName.includes(uc.name) || uc.name.includes(categoryName)
+                );
+        
+                if (matchedUnnecessary) {
+                    const spending = categorySpending[categoryName];
+                    analysisHTML += `
+                        <li>
+                            <strong>${categoryName}:</strong> ${spending.toLocaleString('fa-IR')} تومان
+                            <div style="color: var(--danger-color); font-size: 0.9em; margin-top: 4px; margin-left: 10px;">
+                                ${matchedUnnecessary.description} - پیشنهاد: کاهش هزینه در این بخش
+                            </div>
+                        </li>
+                    `;
+                }
+            });
+            analysisHTML += '</ul></div>';
+        
+            // 4. ارائه پیشنهادات هوشمند
+            const totalExpense = Object.values(categorySpending).reduce((sum, amount) => sum + amount, 0);
+            const avgExpense = totalExpense / Object.keys(categorySpending).length;
+        
+            analysisHTML += '<div class="analysis-section"><h4>پیشنهادات هوشمند:</h4><ul>';
+            Object.keys(categorySpending).forEach(categoryName => {
+                const spending = categorySpending[categoryName];
+                if (spending > avgExpense * 1.5) {
+                    analysisHTML += `
+                        <li style="margin-bottom: 6px;">
+                            هزینه <strong>${categoryName}</strong> (${spending.toLocaleString('fa-IR')} تومان) 
+                            از میانگین هزینه‌ها بیشتر است. بررسی امکان کاهش هزینه.
+                        </li>
+                    `;
+                }
+            });
+            analysisHTML += '</ul></div>';
+        
+            analysisContent.innerHTML = analysisHTML;
+        }
+
+        
+        // آماده‌سازی داده‌های نمودار خطی
+        // آماده‌سازی داده‌های نمودار خطی با قابلیت نمایش روزانه
+        function prepareLineChartData(transactions) {
+            const yearFilter = document.getElementById('report-year').value;
+            const monthFilter = document.getElementById('report-month').value;
+            
+            // اگر ماه خاصی انتخاب شده باشد، داده‌ها را بر اساس روز گروه‌بندی کنید
+            if (monthFilter !== 'all' && yearFilter !== 'all') {
+                return prepareDailyLineChartData(transactions, yearFilter, monthFilter);
+            }
+            
+            // در غیر این صورت گروه‌بندی ماهانه انجام شود
+            return prepareMonthlyLineChartData(transactions);
+        }
+        
+        // آماده‌سازی داده‌های روزانه برای نمودار خطی
+        function prepareDailyLineChartData(transactions, year, month) {
+            // ایجاد شیء برای ذخیره داده‌های روزانه
+            const dailyData = {};
+            
+            // تعداد روزهای ماه شمسی (برای دقت بیشتر می‌توانید از کتابخانه تاریخ شمسی استفاده کنید)
+            const daysInMonth = getDaysInPersianMonth(parseInt(year), parseInt(month));
+            
+            // مقداردهی اولیه برای همه روزهای ماه
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayKey = `${year}/${month.padStart(2, '0')}/${day.toString().padStart(2, '0')}`;
+                dailyData[dayKey] = {
+                    income: 0,
+                    expense: 0
+                };
+            }
+            
+            // پر کردن داده‌های واقعی
+            transactions.forEach(transaction => {
+                const dateParts = transaction.date.split('/');
+                const transactionYear = dateParts[0];
+                const transactionMonth = dateParts[1];
+                const transactionDay = dateParts[2];
+                
+                if (transactionYear === year && transactionMonth === month.padStart(2, '0')) {
+                    const dayKey = `${year}/${month.padStart(2, '0')}/${transactionDay.padStart(2, '0')}`;
+                    
+                    if (dailyData[dayKey]) {
+                        if (transaction.type === 'income') {
+                            dailyData[dayKey].income += transaction.amount;
+                        } else if (transaction.type === 'expense') {
+                            dailyData[dayKey].expense += transaction.amount;
+                        }
+                    }
+                }
+            });
+            
+            // تبدیل به فرمت مورد نیاز برای نمودار
+            const labels = [];
+            const incomeData = [];
+            const expenseData = [];
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayStr = day.toString().padStart(2, '0');
+                const dateKey = `${year}/${month.padStart(2, '0')}/${dayStr}`;
+                
+                labels.push(dayStr);
+                incomeData.push(dailyData[dateKey]?.income || 0);
+                expenseData.push(dailyData[dateKey]?.expense || 0);
+            }
+            
+            return { labels, incomeData, expenseData };
+        }
+        
+        // آماده‌سازی داده‌های ماهانه برای نمودار خطی
+        function prepareMonthlyLineChartData(transactions) {
+            // گروه‌بندی تراکنش‌ها بر اساس ماه
+            const monthlyData = {};
+            
+            transactions.forEach(transaction => {
+                const dateParts = transaction.date.split('/');
+                const year = dateParts[0];
+                const month = dateParts[1];
+                const monthKey = `${year}/${month}`;
+                
+                if (!monthlyData[monthKey]) {
+                    monthlyData[monthKey] = {
+                        income: 0,
+                        expense: 0
+                    };
+                }
+                
+                if (transaction.type === 'income') {
+                    monthlyData[monthKey].income += transaction.amount;
+                } else if (transaction.type === 'expense') {
+                    monthlyData[monthKey].expense += transaction.amount;
+                }
+            });
+            
+            // تبدیل به فرمت مورد نیاز برای نمودار
+            const labels = Object.keys(monthlyData).sort();
+            const incomeData = [];
+            const expenseData = [];
+            
+            labels.forEach(month => {
+                incomeData.push(monthlyData[month].income);
+                expenseData.push(monthlyData[month].expense);
+            });
+            
+            return { labels, incomeData, expenseData };
+        }
+        
+        // تابع کمکی برای دریافت تعداد روزهای یک ماه شمسی
+        function getDaysInPersianMonth(year, month) {
+            // این یک تقریب ساده است - برای دقت بیشتر از کتابخانه تاریخ شمسی استفاده کنید
+            if (month <= 6) return 31;
+            if (month <= 11) return 30;
+            // اسفند - بررسی سال کبیسه
+            return ((year - 1) % 4 === 0) ? 30 : 29;
+        }
+        
+        // به‌روزرسانی نمودار خطی
+        function updateLineChart(labels, incomeData, expenseData) {
+            const ctx = document.getElementById('line-chart').getContext('2d');
+            const yearFilter = document.getElementById('report-year').value;
+            const monthFilter = document.getElementById('report-month').value;
+            
+            if (lineChart) {
+                lineChart.destroy();
+            }
+            
+            // تعیین عنوان محور X بر اساس نوع فیلتر
+            let xAxisTitle = '';
+            if (monthFilter !== 'all' && yearFilter !== 'all') {
+                xAxisTitle = 'روزهای ماه';
+            } else {
+                xAxisTitle = 'ماه‌های سال';
+            }
+            
+            lineChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'درآمد',
+                            data: incomeData,
+                            borderColor: '#2dce89',
+                            backgroundColor: 'rgba(45, 206, 137, 0.1)',
+                            tension: 0.1,
+                            fill: true
+                        },
+                        {
+                            label: 'هزینه',
+                            data: expenseData,
+                            borderColor: '#f5365c',
+                            backgroundColor: 'rgba(245, 54, 92, 0.1)',
+                            tension: 0.1,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const value = context.raw || 0;
+                                    return `${label}: ${value.toLocaleString('fa-IR')} تومان`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: xAxisTitle
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('fa-IR');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // آماده‌سازی داده‌های نمودار ستونی
+        // آماده‌سازی داده‌های نمودار ستونی با در نظر گرفتن تراکنش‌های انتقال
+        function prepareBarChartData(transactions) {
+            const accountData = {};
+            
+            // محاسبه درآمد و هزینه هر حساب (شامل انتقالات)
+            appData.accounts.forEach(account => {
+                accountData[account.id] = {
+                    name: account.name,
+                    income: 0,
+                    expense: 0
+                };
+            });
+            
+            transactions.forEach(transaction => {
+                if (transaction.type === 'income') {
+                    accountData[transaction.fromAccount].income += transaction.amount;
+                } else if (transaction.type === 'expense') {
+                    accountData[transaction.fromAccount].expense += transaction.amount;
+                } else if (transaction.type === 'transfer') {
+                    // برای حساب مبدا: به عنوان هزینه محاسبه می‌شود
+                    accountData[transaction.fromAccount].expense += transaction.amount;
+                    // برای حساب مقصد: به عنوان درآمد محاسبه می‌شود
+                    if (transaction.toAccount) {
+                        accountData[transaction.toAccount].income += transaction.amount;
+                    }
+                }
+            });
+            
+            // تبدیل به فرمت مورد نیاز برای نمودار
+            const labels = [];
+            const incomeData = [];
+            const expenseData = [];
+            
+            Object.values(accountData).forEach(account => {
+                if (account.income > 0 || account.expense > 0) {
+                    labels.push(account.name);
+                    incomeData.push(account.income);
+                    expenseData.push(account.expense);
+                }
+            });
+            
+            return { labels, incomeData, expenseData };
+        }
+        
+        // به‌روزرسانی نمودار ستونی
+        function updateBarChart(labels, incomeData, expenseData) {
+            const ctx = document.getElementById('bar-chart').getContext('2d');
+            
+            if (barChart) {
+                barChart.destroy();
+            }
+            
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'درآمد',
+                            data: incomeData,
+                            backgroundColor: '#2dce89',
+                            borderColor: '#2dce89',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'هزینه',
+                            data: expenseData,
+                            backgroundColor: '#f5365c',
+                            borderColor: '#f5365c',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const value = context.raw || 0;
+                                    return `${label}: ${value.toLocaleString('fa-IR')} تومان`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('fa-IR');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // نمایش جزئیات گزارش
+        // نمایش جزئیات گزارش با قابلیت کشویی و نمایش تاریخ به فارسی
+        function showReportDetails(transactions) {
+            const detailsContainer = document.getElementById('report-details');
+            detailsContainer.innerHTML = '';
+            
+            if (transactions.length === 0) {
+                detailsContainer.innerHTML = '<p>تراکنشی با این فیلترها یافت نشد.</p>';
+                return;
+            }
+            
+            // تابع تبدیل اعداد انگلیسی به فارسی
+            function toPersianNumber(n) {
+                const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+                return n.toString().replace(/\d/g, d => persianDigits[d]);
+            }
+            
+            // تابع دریافت نام روز هفته از تاریخ شمسی
+            function getDayName(persianDate) {
+                const days = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+                const [year, month, day] = persianDate.split('/').map(Number);
+                
+                // تبدیل تقریبی تاریخ شمسی به میلادی برای تعیین روز هفته
+                function persianToGregorian(jy, jm, jd) {
+                    jy += 1595;
+                    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? ((jm - 1) * 31) : (((jm - 7) * 30) + 186));
+                    let gy = 400 * Math.floor(days / 146097);
+                    days %= 146097;
+                    if (days > 36524) {
+                        gy += 100 * Math.floor(--days / 36524);
+                        days %= 36524;
+                        if (days >= 365) days++;
+                    }
+                    gy += 4 * Math.floor(days / 1461);
+                    days %= 1461;
+                    if (days > 365) {
+                        gy += Math.floor((days - 1) / 365);
+                        days = (days - 1) % 365;
+                    }
+                    let gd = days + 1;
+                    let sal_a = [0, 31, ((gy % 4 == 0 && gy % 100 != 0) || (gy % 400 == 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+                    let gm;
+                    for (gm = 0; gm < 13; gm++) {
+                        let v = sal_a[gm];
+                        if (gd <= v) break;
+                        gd -= v;
+                    }
+                    return new Date(gy, gm - 1, gd);
+                }
+                
+                const gregDate = persianToGregorian(year, month, day);
+                const jsDay = gregDate.getDay(); // یکشنبه=0، شنبه=6
+                const persianDayIndex = (jsDay + 1) % 7;
+                return days[persianDayIndex];
+            }
+        
+            // گروه‌بندی تراکنش‌ها بر اساس تاریخ
+            const transactionsByDate = {};
+            
+            transactions.slice().reverse().forEach(transaction => {
+                const date = transaction.date;
+                if (!transactionsByDate[date]) {
+                    transactionsByDate[date] = [];
+                }
+                transactionsByDate[date].push(transaction);
+            });
+            
+            // نمایش تراکنش‌ها به ترتیب تاریخ (جدید به قدیم)
+            const sortedDates = Object.keys(transactionsByDate).sort((a, b) => {
+                const dateA = a.split('/').map(Number);
+                const dateB = b.split('/').map(Number);
+                return dateB[0] - dateA[0] || dateB[1] - dateA[1] || dateB[2] - dateA[2];
+            });
+            
+            sortedDates.forEach(date => {
+                const dateGroup = document.createElement('div');
+                dateGroup.className = 'transaction-day';
+                
+                // نمایش تاریخ به صورت فارسی با نام روز هفته
+                const persianDate = date.split('/').map(part => toPersianNumber(part)).join('/');
+                const dayName = getDayName(date);
+                
+                const dateHeader = document.createElement('div');
+                dateHeader.className = 'day-header';
+                dateHeader.textContent = `${persianDate} - ${dayName}`;
+                dateGroup.appendChild(dateHeader);
+                
+                transactionsByDate[date].forEach(transaction => {
+                    const category = appData.categories.find(cat => cat.id === transaction.category) || {name: 'بدون دسته‌بندی'};
+                    const fromAccount = appData.accounts.find(acc => acc.id === transaction.fromAccount);
+                    const toAccount = transaction.toAccount ? appData.accounts.find(acc => acc.id === transaction.toAccount) : null;
+                    
+                    const transactionEl = document.createElement('div');
+                    transactionEl.className = 'transaction-item neumorphic fade-in';
+                    
+                    let amountText = '';
+                    let amountClass = '';
+                    let description = transaction.description;
+                    
+                    switch (transaction.type) {
+                        case 'income':
+                            amountText = `${toPersianNumber(transaction.amount)}+`;
+                            amountClass = 'income';
+                            description = `واریز به ${fromAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                        case 'expense':
+                            amountText = `${toPersianNumber(transaction.amount)}-`;
+                            amountClass = 'expense';
+                            description = `هزینه از ${fromAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                        case 'transfer':
+                            amountText = `↔ ${toPersianNumber(transaction.amount)}`;
+                            amountClass = 'transfer';
+                            description = `انتقال از ${fromAccount?.name || 'حساب نامشخص'} به ${toAccount?.name || 'حساب نامشخص'}: ${description}`;
+                            break;
+                    }
+                    
+                    transactionEl.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="transaction-category" style="${category.id === 'cat-1' ? 'display:none;' : ''}">${category.name}</div>
+                            <div>${description}</div>
+                        </div>
+                        <div class="transaction-actions">
+                            <div class="transaction-amount ${amountClass}">${amountText} تومان</div>
+                        </div>
+                    `;
+                    
+                    dateGroup.appendChild(transactionEl);
+                });
+                
+                detailsContainer.appendChild(dateGroup);
+            });
+        }
+        
+        // مدیریت کشویی شدن بخش جزئیات گزارشات
+        document.getElementById('toggle-report-details').addEventListener('click', function() {
+            const detailsContainer = document.getElementById('report-details');
+            const toggleIcon = document.getElementById('toggle-icon');
+            
+            if (detailsContainer.style.display === 'none') {
+                detailsContainer.style.display = 'block';
+                toggleIcon.textContent = 'بستن جزئیات تراکنش ها ↑';
+            } else {
+                detailsContainer.style.display = 'none';
+                toggleIcon.textContent = 'مشاهده تراکنش ها ↓';
+            }
+        });
+        
+        // تابع پر کردن فیلترهای گزارشات
+        function fillReportFilters() {
+            // پر کردن فیلتر سال
+            const reportYearSelect = document.getElementById('report-year');
+            const years = new Set();
+            
+            // استخراج سال‌های یکتا از تراکنش‌ها
+            appData.transactions.forEach(({ date }) => {
+              if (date) {
+                const year = parseInt(date.split('/')[0]);
+                if (!isNaN(year)) years.add(year);
+              }
+            });
+            
+            reportYearSelect.innerHTML = '<option value="all">همه سال‌ها</option>';
+            
+            // مرتب‌سازی سال‌ها از جدید به قدیم
+            const sortedYears = [...years].sort((a, b) => b - a);
+            
+            // ایجاد و اضافه کردن گزینه‌ها به select
+            sortedYears.forEach(year => {
+              const option = document.createElement('option');
+              option.value = year;
+              option.textContent = year;
+              reportYearSelect.appendChild(option);
+            });
+            
+            // انتخاب سال جاری به عنوان پیش‌فرض در صورت وجود
+            const selectedYear = parseInt(new Date().toLocaleDateString('fa-IR', { year: 'numeric' }));
+            const selectedYearOption = Array.from(reportYearSelect.options).find(opt => parseInt(opt.value) === selectedYear);
+            if (selectedYearOption) selectedYearOption.selected = true;
+
+
+            
+            // پر کردن فیلتر دسته‌بندی
+            const reportCategorySelect = document.getElementById('report-category');
+            reportCategorySelect.innerHTML = '<option value="all">همه دسته‌بندی‌ها</option>';
+            appData.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                reportCategorySelect.appendChild(option);
+            });
+            
+            // پر کردن فیلتر حساب
+            const reportAccountSelect = document.getElementById('report-account');
+            reportAccountSelect.innerHTML = '<option value="all">همه حساب‌ها</option>';
+            appData.accounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.id;
+                option.textContent = account.name;
+                reportAccountSelect.appendChild(option);
+            });
+            
+            // انتخاب سال و ماه جاری به صورت پیش‌فرض
+            const currentYear = new Date().toLocaleDateString('fa-IR', {year: 'numeric'});
+            const currentYearNumber = parseInt(persianToEnglishNumber(currentYear));
+            const yearOption = Array.from(reportYearSelect.options).find(opt => parseInt(opt.value) === currentYearNumber);
+            if (yearOption) yearOption.selected = true;
+            
+            const currentMonth = new Date().toLocaleDateString('fa-IR', {month: 'numeric'});
+            const currentMonthNumber = parseInt(persianToEnglishNumber(currentMonth));
+            const monthSelect = document.getElementById('report-month');
+            const monthOption = Array.from(monthSelect.options).find(opt => parseInt(opt.value) === currentMonthNumber);
+            if (monthOption) monthOption.selected = true;
+        }
+        
+        // تابع تبدیل اعداد فارسی به انگلیسی (در صورت نیاز)
+        function persianToEnglishNumber(str) {
+            return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+        }
+
+        
+        // رویدادهای تغییر فیلترها
+        document.getElementById('report-year').addEventListener('change', updateReports);
+        document.getElementById('report-month').addEventListener('change', updateReports);
+        document.getElementById('report-category').addEventListener('change', updateReports);
+        document.getElementById('report-type').addEventListener('change', updateReports);
+        document.getElementById('report-account').addEventListener('change', updateReports);
+        
+        // تابع دانلود گزارش PDF
+        document.getElementById('download-report-pdf').addEventListener('click', function() {
+            // ایجاد یک promise برای بارگذاری اسکریپت‌های مورد نیاز
+            const loadScript = (url) => {
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = url;
+                    script.onload = resolve;
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+            };
+        
+            // بارگذاری کتابخانه‌های مورد نیاز
+            Promise.all([
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
+            ]).then(() => {
+                // پس از بارگذاری کتابخانه‌ها
+                const { jsPDF } = window.jspdf;
+                
+                // انتخاب بخش گزارشات برای تبدیل به PDF
+                const element = document.getElementById('reports');
+                
+                // گزینه‌های html2canvas
+                const options = {
+                    scale: 2, // کیفیت بالاتر
+                    useCORS: true, // اجازه بارگذاری تصاویر خارجی
+                    allowTaint: true,
+                    logging: true,
+                    scrollX: 0,
+                    scrollY: -window.scrollY
+                };
+        
+                // گرفتن عکس از بخش گزارشات
+                html2canvas(element, options).then(canvas => {
+                    // ایجاد PDF
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const imgData = canvas.toDataURL('image/png');
+                    
+                    // محاسبه ابعاد برای قرار دادن در صفحه A4
+                    const imgWidth = 210; // عرض A4 به میلی‌متر
+                    const pageHeight = 295; // ارتفاع A4 به میلی‌متر
+                    const imgHeight = canvas.height * imgWidth / canvas.width;
+                    let heightLeft = imgHeight;
+                    let position = 0;
+                    
+                    // اضافه کردن تصویر به PDF
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                    
+                    // اضافه کردن صفحات بیشتر در صورت نیاز
+                    while (heightLeft >= 0) {
+                        position = heightLeft - imgHeight;
+                        pdf.addPage();
+                        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                        heightLeft -= pageHeight;
+                    }
+                    
+                    // ذخیره PDF
+                    const fileName = `گزارش_مالی_${new Date().toLocaleDateString('fa-IR')}.pdf`;
+                    pdf.save(fileName);
+                    
+                    // نمایش پیام موفقیت
+                    alert(`گزارش PDF با نام ${fileName} با موفقیت دانلود شد.`);
+                }).catch(error => {
+                    console.error('خطا در ایجاد PDF:', error);
+                    alert('خطا در ایجاد گزارش PDF. لطفاً دوباره تلاش کنید.');
+                });
+            }).catch(error => {
+                console.error('خطا در بارگذاری کتابخانه‌ها:', error);
+                alert('خطا در بارگذاری کتابخانه‌های مورد نیاز. لطفاً اتصال اینترنت خود را بررسی کنید.');
+            });
+        });
+        
+        // تابع دانلود گزارش Excel
+        document.getElementById('download-report-excel').addEventListener('click', function() {
+            // اینجا می‌توانید از کتابخانه‌هایی مانند SheetJS استفاده کنید
+            alert('دانلود گزارش Excel در حال توسعه است.');
+        });
+        
+        // شروع بررسی در هنگام بارگذاری برنامه
+        document.addEventListener('DOMContentLoaded', () => {
+            init(); // تابع اصلی برنامه
+            startBalanceVerification(); // شروع بررسی موجودی‌ها
+        });
+    </script>
+    <script>
+      // ثبت Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(registration => {
+              console.log('ServiceWorker ثبت شد با اسکوپ:', registration.scope);
+            })
+            .catch(error => {
+              console.log('ثبت ServiceWorker با خطا مواجه شد:', error);
+            });
+        });
+      }
+    
+      // مدیریت نصب PWA
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        // می‌توانید دکمه نصب را اینجا نمایش دهید
+        console.log('آماده برای نصب PWA');
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>
